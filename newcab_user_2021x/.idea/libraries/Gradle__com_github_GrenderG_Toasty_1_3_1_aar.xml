@@ -1,0 +1,23 @@
+<component name="libraryTable">
+  <library name="Gradle: com.github.GrenderG:Toasty:1.3.1@aar">
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/6c955aaf194cd3dfecdb6c93e561cd79/jetified-Toasty-1.3.1/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/6c955aaf194cd3dfecdb6c93e561cd79/jetified-Toasty-1.3.1/res" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/6c955aaf194cd3dfecdb6c93e561cd79/jetified-Toasty-1.3.1/AndroidManifest.xml" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/355ad09b00d1481fadc0428e6fe93bcc/jetified-Toasty-1.3.1/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/355ad09b00d1481fadc0428e6fe93bcc/jetified-Toasty-1.3.1/AndroidManifest.xml" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/355ad09b00d1481fadc0428e6fe93bcc/jetified-Toasty-1.3.1/res" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/38a8cd6f6018341cc4b04ef324fd1af8/jetified-Toasty-1.3.1/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/38a8cd6f6018341cc4b04ef324fd1af8/jetified-Toasty-1.3.1/AndroidManifest.xml" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/38a8cd6f6018341cc4b04ef324fd1af8/jetified-Toasty-1.3.1/res" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/3aad8e68d4cfc459fb5e8ea973f251bd/jetified-Toasty-1.3.1/AndroidManifest.xml" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/3aad8e68d4cfc459fb5e8ea973f251bd/jetified-Toasty-1.3.1/res" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/3aad8e68d4cfc459fb5e8ea973f251bd/jetified-Toasty-1.3.1/jars/classes.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.github.GrenderG/Toasty/1.3.1/b038037c389fd0996b9c140212dca605ec614bc5/Toasty-1.3.1-sources.jar!/" />
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.github.GrenderG/Toasty/1.3.1/9851ed30a8a666520e676fd6ec08783b5d92357/Toasty-1.3.1-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

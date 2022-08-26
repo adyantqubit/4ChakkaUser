@@ -1,0 +1,24 @@
+<component name="libraryTable">
+  <library name="Gradle: com.facebook.android:facebook-common:4.38.1@aar">
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/b09cb332d0ac81688b9a6e644fa408df/jetified-facebook-common-4.38.1/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/b09cb332d0ac81688b9a6e644fa408df/jetified-facebook-common-4.38.1/res" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/b09cb332d0ac81688b9a6e644fa408df/jetified-facebook-common-4.38.1/AndroidManifest.xml" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/4f332b2de3730bb7d29fc19b576fac72/jetified-facebook-common-4.38.1/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/4f332b2de3730bb7d29fc19b576fac72/jetified-facebook-common-4.38.1/AndroidManifest.xml" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/4f332b2de3730bb7d29fc19b576fac72/jetified-facebook-common-4.38.1/res" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/ca3e6ae2a3446c78c772442db0b5910a/jetified-facebook-common-4.38.1/AndroidManifest.xml" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/ca3e6ae2a3446c78c772442db0b5910a/jetified-facebook-common-4.38.1/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/ca3e6ae2a3446c78c772442db0b5910a/jetified-facebook-common-4.38.1/res" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/7385c7cb06616c3fb5c9467029b0c224/jetified-facebook-common-4.38.1/AndroidManifest.xml" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/7385c7cb06616c3fb5c9467029b0c224/jetified-facebook-common-4.38.1/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/7385c7cb06616c3fb5c9467029b0c224/jetified-facebook-common-4.38.1/res" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.facebook.android/facebook-common/4.38.1/632012a8256358128f5b0ef582d7156dd181a449/facebook-common-4.38.1-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.facebook.android/facebook-common/4.38.1/7308b87b27e7061d1affe383b035229e944ef450/facebook-common-4.38.1-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

@@ -1,0 +1,24 @@
+<component name="libraryTable">
+  <library name="Gradle: com.firebaseui:firebase-ui-storage:3.2.1@aar">
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/bd92f8680fde23543fc3506ba17b098f/jetified-firebase-ui-storage-3.2.1/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/bd92f8680fde23543fc3506ba17b098f/jetified-firebase-ui-storage-3.2.1/res" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/bd92f8680fde23543fc3506ba17b098f/jetified-firebase-ui-storage-3.2.1/AndroidManifest.xml" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/ed4c296790e4c53e28c17c1d3e0f80fb/jetified-firebase-ui-storage-3.2.1/AndroidManifest.xml" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/ed4c296790e4c53e28c17c1d3e0f80fb/jetified-firebase-ui-storage-3.2.1/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/ed4c296790e4c53e28c17c1d3e0f80fb/jetified-firebase-ui-storage-3.2.1/res" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/a95c363ea66404f05011b38b8b6f224a/jetified-firebase-ui-storage-3.2.1/AndroidManifest.xml" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/a95c363ea66404f05011b38b8b6f224a/jetified-firebase-ui-storage-3.2.1/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/a95c363ea66404f05011b38b8b6f224a/jetified-firebase-ui-storage-3.2.1/res" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/263fcd53da658aee1cc8236b74e1ba28/jetified-firebase-ui-storage-3.2.1/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/263fcd53da658aee1cc8236b74e1ba28/jetified-firebase-ui-storage-3.2.1/AndroidManifest.xml" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/263fcd53da658aee1cc8236b74e1ba28/jetified-firebase-ui-storage-3.2.1/res" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.firebaseui/firebase-ui-storage/3.2.1/e116501220660b94c3a35793c640ea8e2fd7c260/firebase-ui-storage-3.2.1-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.firebaseui/firebase-ui-storage/3.2.1/7be26719fa6f95f841267bc885af0432b75bfe4/firebase-ui-storage-3.2.1-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

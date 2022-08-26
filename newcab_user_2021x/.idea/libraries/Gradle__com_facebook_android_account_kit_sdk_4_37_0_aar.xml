@@ -1,0 +1,22 @@
+<component name="libraryTable">
+  <library name="Gradle: com.facebook.android:account-kit-sdk:4.37.0@aar">
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/d016480ceacc7f8d8ef2ed24cfcc5222/jetified-account-kit-sdk-4.37.0/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/d016480ceacc7f8d8ef2ed24cfcc5222/jetified-account-kit-sdk-4.37.0/res" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/d016480ceacc7f8d8ef2ed24cfcc5222/jetified-account-kit-sdk-4.37.0/AndroidManifest.xml" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/e8da8797973372074229d2aa0ba7529c/jetified-account-kit-sdk-4.37.0/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/e8da8797973372074229d2aa0ba7529c/jetified-account-kit-sdk-4.37.0/AndroidManifest.xml" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/e8da8797973372074229d2aa0ba7529c/jetified-account-kit-sdk-4.37.0/res" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/be4d4728170b113b8d7a9a8f0afb95d2/jetified-account-kit-sdk-4.37.0/res" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/be4d4728170b113b8d7a9a8f0afb95d2/jetified-account-kit-sdk-4.37.0/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/be4d4728170b113b8d7a9a8f0afb95d2/jetified-account-kit-sdk-4.37.0/AndroidManifest.xml" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/41aed781fc106f5e33dafc22ebbc5be1/jetified-account-kit-sdk-4.37.0/res" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/41aed781fc106f5e33dafc22ebbc5be1/jetified-account-kit-sdk-4.37.0/AndroidManifest.xml" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/41aed781fc106f5e33dafc22ebbc5be1/jetified-account-kit-sdk-4.37.0/jars/classes.jar!/" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.facebook.android/account-kit-sdk/4.37.0/189d0660c5720ffdd96075c7b845e105613d5bcb/account-kit-sdk-4.37.0-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES />
+  </library>
+</component>

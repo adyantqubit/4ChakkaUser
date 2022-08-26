@@ -1,0 +1,24 @@
+<component name="libraryTable">
+  <library name="Gradle: com.facebook.android:facebook-login:4.38.1@aar">
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/193fc94b01fb2d27e5af7b78115337b1/jetified-facebook-login-4.38.1/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/193fc94b01fb2d27e5af7b78115337b1/jetified-facebook-login-4.38.1/res" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/193fc94b01fb2d27e5af7b78115337b1/jetified-facebook-login-4.38.1/AndroidManifest.xml" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/93fe4aa556d4fe5095e7c2451e757658/jetified-facebook-login-4.38.1/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/93fe4aa556d4fe5095e7c2451e757658/jetified-facebook-login-4.38.1/AndroidManifest.xml" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/93fe4aa556d4fe5095e7c2451e757658/jetified-facebook-login-4.38.1/res" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/46169202a14693861bfc2e943f924b85/jetified-facebook-login-4.38.1/res" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/46169202a14693861bfc2e943f924b85/jetified-facebook-login-4.38.1/AndroidManifest.xml" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/46169202a14693861bfc2e943f924b85/jetified-facebook-login-4.38.1/jars/classes.jar!/" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/025a3d271ebc90b472b952b128119f3b/jetified-facebook-login-4.38.1/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/025a3d271ebc90b472b952b128119f3b/jetified-facebook-login-4.38.1/AndroidManifest.xml" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/025a3d271ebc90b472b952b128119f3b/jetified-facebook-login-4.38.1/res" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.facebook.android/facebook-login/4.38.1/f76b5331605363079f29c7b8be8593f3da1004c5/facebook-login-4.38.1-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.facebook.android/facebook-login/4.38.1/e53d2fe10f7fd8be741753d21d39f753dfd4c8e6/facebook-login-4.38.1-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>
