@@ -1027,20 +1027,35 @@ public class MainActivity extends BaseActivity implements
                 break;
             case R.id.source:
                 CURRENT_STATUS = EMPTY;
-                Intent sourceIntent = new Intent(this, LocationPickActivity.class);
-                sourceIntent.putExtra("actionName", Constants.LocationActions.SELECT_SOURCE);
-                startActivityForResult(sourceIntent, REQUEST_PICK_LOCATION);
+                if(LocationPickActivity.isOpened==false) {
+                    LocationPickActivity.isOpened=true;
+                    Intent sourceIntent = new Intent(this, LocationPickActivity.class);
+                    sourceIntent.putExtra("actionName", Constants.LocationActions.SELECT_SOURCE);
+                    sourceIntent.putExtra("sAdd", sourceTxt.getText().toString());
+                    if (!destinationTxt.getText().toString().equalsIgnoreCase("Where to?"))
+                        sourceIntent.putExtra("dAdd", destinationTxt.getText().toString());
+                    startActivityForResult(sourceIntent, REQUEST_PICK_LOCATION);
+                }
                 break;
             case R.id.destination:
                 CURRENT_STATUS = EMPTY;
-                Intent intent = new Intent(this, LocationPickActivity.class);
-                intent.putExtra("actionName", Constants.LocationActions.SELECT_DESTINATION);
-                startActivityForResult(intent, REQUEST_PICK_LOCATION);
+                if(LocationPickActivity.isOpened==false) {
+                    LocationPickActivity.isOpened = true;
+                    Intent intent = new Intent(this, LocationPickActivity.class);
+                    intent.putExtra("actionName", Constants.LocationActions.SELECT_DESTINATION);
+                    intent.putExtra("sAdd", sourceTxt.getText().toString());
+                    if (!destinationTxt.getText().toString().equalsIgnoreCase("Where to?"))
+                        intent.putExtra("dAdd", destinationTxt.getText().toString());
+                    startActivityForResult(intent, REQUEST_PICK_LOCATION);
+                }
                 break;
             case R.id.changeDestination:
-                Intent destIntent = new Intent(this, LocationPickActivity.class);
-                destIntent.putExtra("actionName", Constants.LocationActions.CHANGE_DESTINATION);
-                startActivityForResult(destIntent, REQUEST_PICK_LOCATION);
+                if(LocationPickActivity.isOpened==false) {
+                    LocationPickActivity.isOpened = true;
+                    Intent destIntent = new Intent(this, LocationPickActivity.class);
+                    destIntent.putExtra("actionName", Constants.LocationActions.CHANGE_DESTINATION);
+                    startActivityForResult(destIntent, REQUEST_PICK_LOCATION);
+                }
                 break;
             case R.id.llPickHomeAdd:
                 updateSavedAddress(home);

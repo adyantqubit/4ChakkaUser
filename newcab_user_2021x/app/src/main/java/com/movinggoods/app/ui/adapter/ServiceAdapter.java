@@ -126,7 +126,7 @@ public class ServiceAdapter extends RecyclerView.Adapter<ServiceAdapter.MyViewHo
                 holder.estimated_fixed.setText(SharedHelper.getKey(context, "currency")+""+Double.parseDouble(String.valueOf(estimateFare.getEstimatedFare())));
 
             }
-            //holder.itemView.startAnimation(zoomIn);
+            holder.itemView.startAnimation(zoomIn);
         } else {
             holder.mFrame_service.setBackground(context.getResources().getDrawable(R.drawable.service_bkg));
             holder.serviceName.setTextColor(context.getResources().getColor(R.color.colorPrimaryText));

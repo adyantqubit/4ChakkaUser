@@ -264,6 +264,7 @@ public class MainActivity extends BaseActivity implements
     private int countRequest = 0;
     long delayTime=System.currentTimeMillis();
 
+    TextView tvEtaVal;
     private BroadcastReceiver myReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
@@ -586,11 +587,13 @@ public class MainActivity extends BaseActivity implements
                     }
 
 
-                    if (CURRENT_STATUS.equalsIgnoreCase(SERVICE))
+                    if (CURRENT_STATUS.equalsIgnoreCase(SERVICE)) {
+                        mGoogleMap.clear();
                         srcMarker = mGoogleMap.addMarker(new MarkerOptions()
 
                                 .position(origin)
                                 .icon(BitmapDescriptorFactory.fromBitmap(getMarkerBitmapFromView())));
+                    }
                     else srcMarker = mGoogleMap.addMarker(new MarkerOptions()
                             .position(origin)
                             .icon(BitmapDescriptorFactory.fromResource(serviceIcon)));
@@ -694,6 +697,9 @@ public class MainActivity extends BaseActivity implements
                 ivBack.setVisibility(View.VISIBLE);
                 menu.setVisibility(View.GONE);
                 updatePaymentEntities();
+                changeFragment(null);
+                mGoogleMap.clear();
+                bsBehavior.setState(BottomSheetBehavior.STATE_EXPANDED);
                 changeFragment(new BookRideFragment());
                 break;
             case SEARCHING:
@@ -989,7 +995,7 @@ public class MainActivity extends BaseActivity implements
 
     @Override
     public void onCameraIdle() {
-        bsBehavior.setState(BottomSheetBehavior.STATE_EXPANDED);
+        //bsBehavior.setState(BottomSheetBehavior.STATE_EXPANDED);
     }
 
     @OnClick({R.id.menu_app, R.id.gps, R.id.source, R.id.destination, R.id.changeDestination, R.id.ivBack, R.id.llPickHomeAdd, R.id.llPickWorkAdd})
@@ -1083,8 +1089,9 @@ public class MainActivity extends BaseActivity implements
 
     @Override
     public void onCameraMove() {
-        if (bsBehavior.getState() == BottomSheetBehavior.STATE_EXPANDED)
-            bsBehavior.setState(BottomSheetBehavior.STATE_COLLAPSED);
+//        if (bsBehavior.getState() == BottomSheetBehavior.STATE_EXPANDED)
+//            bsBehavior.setState(BottomSheetBehavior.STATE_COLLAPSED);
+        bsBehavior.setState(BottomSheetBehavior.STATE_COLLAPSED);
     }
 
     @Override
@@ -1290,11 +1297,13 @@ public class MainActivity extends BaseActivity implements
                 }
 
 
-                if (CURRENT_STATUS.equalsIgnoreCase(SERVICE))
+                if (CURRENT_STATUS.equalsIgnoreCase(SERVICE)) {
+                    mGoogleMap.clear();
                     srcMarker = mGoogleMap.addMarker(new MarkerOptions()
 
                             .position(origin)
                             .icon(BitmapDescriptorFactory.fromBitmap(getMarkerBitmapFromView())));
+                }
                 else srcMarker = mGoogleMap.addMarker(new MarkerOptions()
                         .position(origin)
                         .icon(BitmapDescriptorFactory.fromResource(serviceIcon)));
@@ -1454,7 +1463,7 @@ public class MainActivity extends BaseActivity implements
         View mView = ((LayoutInflater) this.getSystemService(Context.LAYOUT_INFLATER_SERVICE))
                 .inflate(R.layout.map_custom_infowindow, null);
 
-        TextView tvEtaVal = mView.findViewById(R.id.tvEstimatedFare);
+        tvEtaVal = mView.findViewById(R.id.tvEstimatedFare);
         String arrivalTime = destinationLeg.getArrival_time();
         if (arrivalTime.contains("hours")) arrivalTime = arrivalTime.replace("hours", "h\n");
         else if (arrivalTime.contains("hour")) arrivalTime = arrivalTime.replace("hour", "h\n");
