@@ -77,8 +77,11 @@ public class UserBlocked extends BaseActivity implements UserBlockedView{
     }
 
 
-
-
+//    @Override
+//    public void onBackPressed() {
+//        super.onBackPressed();
+//        onDestroy();
+//    }
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {

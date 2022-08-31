@@ -2,6 +2,7 @@ package com.movinggoods.app.ui.fragment.book_ride;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.Dialog;
 import android.app.Fragment;
 import android.content.Intent;
@@ -28,6 +29,7 @@ import android.view.animation.Animation;
 import android.view.animation.ScaleAnimation;
 import android.widget.Button;
 import android.widget.CheckBox;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -129,6 +131,7 @@ public class BookRideFragment extends BaseFragment implements BookRideIView {
     private String paymentMode;
     private Double estimatedFare = 0.00;
     public Double eestimatedFare = 0.00;
+    String receiversPhoneNo=null;
     private BookRidePresenter<BookRideFragment> presenter = new BookRidePresenter<>();
     private CouponListener mCouponListener = new CouponListener() {
         @Override
@@ -368,29 +371,110 @@ public class BookRideFragment extends BaseFragment implements BookRideIView {
         return couponDialog;
     }
 
-    public void sendRequest() {
-        HashMap<String, Object> map = new HashMap<>(RIDE_REQUEST);
-        map.put("use_wallet", useWallet.isChecked() ? 1 : 0);
-        map.put("promocode_id", lastSelectCoupon);
-        map.put("service_required", "none");
-        map.put("estimated_fare", estimatedFare.intValue());
-        if (paymentMode != null && !paymentMode.equalsIgnoreCase("")){
-            map.put("payment_mode", paymentMode);
-        }
+//    public void sendRequest() {
+//        HashMap<String, Object> map = new HashMap<>(RIDE_REQUEST);
+//        map.put("use_wallet", useWallet.isChecked() ? 1 : 0);
+//        map.put("promocode_id", lastSelectCoupon);
+//        map.put("service_required", "none");
+//        map.put("estimated_fare", estimatedFare.intValue());
+//        if (paymentMode != null && !paymentMode.equalsIgnoreCase("")){
+//            map.put("payment_mode", paymentMode);
+//        }
+//
+//        else
+//        {
+//            map.put("payment_mode", "CASH");
+//        }
+//        showLoading();
+//        try {
+//            presenter.rideNow(map);
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//        }
+//
+//    }
 
-        else
-        {
-            map.put("payment_mode", "CASH");
-        }
-        showLoading();
-        try {
-            presenter.rideNow(map);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+    public void sendRequest() {
+
+        final EditText receiversContact = new EditText(getContext());
+        final AlertDialog dialog = new AlertDialog.Builder(getContext())
+                .setTitle("Contact information")
+                .setMessage("Enter Receiver's Contact Number")
+                .setPositiveButton("Done", null)
+                .setNegativeButton("Skip", null)
+                .setView(receiversContact)
+                .setIcon(R.drawable.com_accountkit_get_call)
+                .show();
+
+        Button positiveButton = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+        positiveButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (receiversContact.getText().toString().trim().isEmpty()) {
+                    Toasty.info(getContext(),"Please Enter Receiver's Phone Number",Toast.LENGTH_LONG).show();
+                    receiversContact.requestFocus();
+
+
+                }
+                else if (receiversContact.getText().toString().length()<10) {
+                    Toasty.info(getContext(),"Please enter valid 10 digit phone number",Toast.LENGTH_LONG).show();
+                    receiversContact.requestFocus();
+                }
+                else if(!receiversContact.getText().toString().matches( "^[0-9]+$" )){
+                    Toasty.info(getContext(),"Please enter valid 10 digit numeric number",Toast.LENGTH_LONG).show();
+                    receiversContact.requestFocus();
+
+                }
+                else {
+                    receiversPhoneNo = receiversContact.getText().toString();
+                    HashMap<String, Object> map = new HashMap<>(RIDE_REQUEST);
+                    map.put("use_wallet", useWallet.isChecked() ? 1 : 0);
+                    map.put("promocode_id", lastSelectCoupon);
+                    map.put("service_required", "none");
+                    map.put("estimated_fare", estimatedFare.intValue());
+                    map.put("receiver_contact", (receiversPhoneNo != null ? receiversPhoneNo : ""));
+                    if (paymentMode != null && !paymentMode.equalsIgnoreCase("")) {
+                        map.put("payment_mode", paymentMode);
+                    } else {
+                        map.put("payment_mode", "CASH");
+                    }
+                    showLoading();
+                    try {
+                        dialog.dismiss();
+                        presenter.rideNow(map);
+
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+                }
+            }
+        });
+
+        Button negativeButton = dialog.getButton(AlertDialog.BUTTON_NEGATIVE);
+        negativeButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                HashMap<String, Object> map = new HashMap<>(RIDE_REQUEST);
+                map.put("use_wallet", useWallet.isChecked() ? 1 : 0);
+                map.put("promocode_id", lastSelectCoupon);
+                map.put("service_required", "none");
+                map.put("estimated_fare", estimatedFare.intValue());
+                if (paymentMode != null && !paymentMode.equalsIgnoreCase("")){
+                    map.put("payment_mode", paymentMode);
+                }else{
+                    map.put("payment_mode", "CASH");
+                }
+                showLoading();
+                try {
+                    presenter.rideNow(map);
+                    dialog.dismiss();
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+        });
 
     }
-
     @Override
     public void onSuccess(@NonNull Object object) {
         try {

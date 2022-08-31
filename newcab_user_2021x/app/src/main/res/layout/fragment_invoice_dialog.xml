@@ -206,12 +206,20 @@
                     android:textSize="@dimen/_16sdp" />
 
             </LinearLayout>
+<!--Commented by Manisha Date-29/08/2022-->
+<!--            <LinearLayout-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:orientation="horizontal"-->
+<!--               >-->
 
+            <!--Added by Manisha Date-29/08/2022-->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
+                android:orientation="horizontal"
+                android:visibility="gone">
+            <!--End of added code-->
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"

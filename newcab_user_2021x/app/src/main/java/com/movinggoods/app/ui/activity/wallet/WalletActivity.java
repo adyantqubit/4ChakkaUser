@@ -4,16 +4,24 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
+
 import androidx.cardview.widget.CardView;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import android.util.Log;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import com.google.gson.Gson;
+import com.movinggoods.app.data.network.model.Wallet;
+import com.movinggoods.app.data.network.model.WalletResponse;
 import com.razorpay.Checkout;
 import com.movinggoods.app.R;
 import com.movinggoods.app.base.BaseActivity;
@@ -25,7 +33,12 @@ import com.movinggoods.app.ui.activity.payment.PaymentActivity;
 
 import org.json.JSONObject;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
+import java.util.List;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
@@ -57,8 +70,25 @@ public class WalletActivity extends BaseActivity implements WalletIView {
     Button btntransferMoney;
     @BindView(R.id.cvAddMoneyContainer)
     CardView cvAddMoneyContainer;
+
+
+    //Added by Manisha Date-31/08/2022
+//    private WalletPresenter mPresenter = new WalletPresenter();
+//    private double walletAmt;
+//    @BindView(R.id.wallet_balance)
+//    TextView tvWalletAmt;
+    private double walletAmt;
+    @BindView(R.id.rvWalletData)
+    RecyclerView rvWalletData;
+     @BindView(R.id.llWalletHistory)
+     LinearLayout llWalletHistory;
+     @BindView(R.id.tvWalletPlaceholder)
+    TextView tvWalletPlaceholder;
+    //End of Added code
+
     String regexNumber = "^(\\d{0,9}\\.\\d{1,4}|\\d{1,9})$";
     private WalletPresenter<WalletActivity> presenter = new WalletPresenter<>();
+    private List<Wallet> walletList = new ArrayList<>();
 
     private static final int BRAINTREE_PAYMENT_REQUEST_CODE = 101;
 
@@ -92,7 +122,7 @@ public class WalletActivity extends BaseActivity implements WalletIView {
          * End of comment
          */
         walletBalance.setText(SharedHelper.getKey(this, "currency") + " " +(d));
-
+        presenter.wallet();
 
         Log.d("useeijfvnnbvje","::::::::"+i);
 
@@ -277,9 +307,107 @@ public class WalletActivity extends BaseActivity implements WalletIView {
         walletBalance.setText(SharedHelper.getKey(this, "currency") + " " + (d));
     }
 
+    //Added by Manisha Date-31/08/2022
+    @Override
+    public void onSuccess(WalletResponse response) {
+        try {
+            hideLoading();
+        } catch (Exception e1) {
+            e1.printStackTrace();
+        }
+
+        if (response.getWallets() != null && response.getWallets().size() > 0) {
+            llWalletHistory.setVisibility(View.VISIBLE);
+            tvWalletPlaceholder.setVisibility(View.GONE);
+            walletList.clear();
+            walletList.addAll(response.getWallets());
+            rvWalletData.setLayoutManager(new LinearLayoutManager(this));
+
+            rvWalletData.setAdapter(new MyListAdapter(walletList));
+
+        }
+         else {
+            llWalletHistory.setVisibility(View.GONE);
+            tvWalletPlaceholder.setVisibility(View.VISIBLE);
+        }
+    }
+
+
+    //End of added code
+
     @Override
     public void onError(Throwable e) {
         handleError(e);
+        Toast.makeText(getApplicationContext(), ""+e.getMessage(), Toast.LENGTH_SHORT).show();
     }
+
+
+    public class MyListAdapter extends RecyclerView.Adapter<MyListAdapter.ViewHolder>{
+        private List<Wallet> mWallet;
+
+        // RecyclerView recyclerView;
+        public MyListAdapter(List<Wallet> walletList) {
+            this.mWallet = walletList;
+        }
+        @Override
+        public ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
+            LayoutInflater layoutInflater = LayoutInflater.from(parent.getContext());
+            View listItem= layoutInflater.inflate(R.layout.list_item_wallet, parent, false);
+            ViewHolder viewHolder = new ViewHolder(listItem);
+            return viewHolder;
+        }
+
+        @Override
+        public void onBindViewHolder(ViewHolder holder, int position) {
+           holder.tvId.setText(""+mWallet.get(position).getTransactionAlias());
+           holder.tvDateVal.setText(mWallet.get(position).getCreatedAt().substring(0,10));
+          if( mWallet.get(position).getType().equalsIgnoreCase("C")){
+              holder.tvAmountVal.setTextColor(getResources().getColor(R.color.green));
+              holder.tvAmountVal.setText(""+mWallet.get(position).getAmount());
+          }
+          else{
+              holder.tvAmountVal.setTextColor(getResources().getColor(R.color.quantum_googred));
+              holder.tvAmountVal.setText(""+mWallet.get(position).getAmount());
+          }
+
+        }
+
+
+        @Override
+        public int getItemCount() {
+            return mWallet.size();
+        }
+
+        public String parseDateToddMMyyyy(String time) {
+            String inputPattern = "yyyy-MM-dd HH:mm:ss";
+            String outputPattern = "dd/MM/yyyy";
+            SimpleDateFormat inputFormat = new SimpleDateFormat(inputPattern);
+            SimpleDateFormat outputFormat = new SimpleDateFormat(outputPattern);
+
+            Date date = null;
+            String str = null;
+
+            try {
+                date = inputFormat.parse(time);
+                str = outputFormat.format(date);
+            } catch (ParseException e) {
+                e.printStackTrace();
+            }
+            return str;
+        }
+
+        public class ViewHolder extends RecyclerView.ViewHolder {
+            public TextView tvId, tvAmountVal, tvDateVal;
+
+            public ViewHolder(View itemView) {
+                super(itemView);
+                tvId = itemView.findViewById(R.id.tvId);
+                tvAmountVal = itemView.findViewById(R.id.tvAmt);
+                tvDateVal = itemView.findViewById(R.id.tvDate);
+            }
+        }
+    }
+
+
 
 }

@@ -29,4 +29,14 @@ public class WalletPresenter<V extends WalletIView> extends BasePresenter<V> imp
                 .subscribe(getMvpView()::successs, getMvpView()::onError));
     }
 
+    @Override
+    public void wallet() {
+        getCompositeDisposable().add(APIClient
+                .getAPIClient()
+                .wallet()
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(getMvpView()::onSuccess, getMvpView()::onError));
+    }
+
 }
