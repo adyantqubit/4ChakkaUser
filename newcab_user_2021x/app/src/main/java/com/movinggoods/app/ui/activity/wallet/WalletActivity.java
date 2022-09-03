@@ -169,7 +169,7 @@ public class WalletActivity extends BaseActivity implements WalletIView {
 
     public void onPaymentSuccess(String razorpayPaymentID) {
         try {
-            Toast.makeText(this, "Payment Successful: " + razorpayPaymentID, Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Payment Successfull ", Toast.LENGTH_SHORT).show();
             addMoney2();
         } catch (Exception e) {
             Log.e(TAG, "Exception in onPaymentSuccess", e);
@@ -321,7 +321,6 @@ public class WalletActivity extends BaseActivity implements WalletIView {
             walletList.clear();
             walletList.addAll(response.getWallets());
             rvWalletData.setLayoutManager(new LinearLayoutManager(this));
-
             rvWalletData.setAdapter(new MyListAdapter(walletList));
 
         }
@@ -359,14 +358,32 @@ public class WalletActivity extends BaseActivity implements WalletIView {
         @Override
         public void onBindViewHolder(ViewHolder holder, int position) {
            holder.tvId.setText(""+mWallet.get(position).getTransactionAlias());
-           holder.tvDateVal.setText(mWallet.get(position).getCreatedAt().substring(0,10));
+           holder.tvDateVal.setText(parseDateToddMMyyyy(mWallet.get(position).getCreatedAt().substring(0,10)+" "+mWallet.get(position).getCreatedAt().substring(12,19 )));
           if( mWallet.get(position).getType().equalsIgnoreCase("C")){
               holder.tvAmountVal.setTextColor(getResources().getColor(R.color.green));
               holder.tvAmountVal.setText(""+mWallet.get(position).getAmount());
+              holder.tvMain.setOnClickListener(new View.OnClickListener() {
+
+                  @Override
+                  public void onClick(View view) {
+
+                      holder.tvTrans.setVisibility(View.VISIBLE);
+                      holder.tvdesc.setText(mWallet.get(position).getTransactionDesc());
+                  }
+              });
+
           }
           else{
               holder.tvAmountVal.setTextColor(getResources().getColor(R.color.quantum_googred));
               holder.tvAmountVal.setText(""+mWallet.get(position).getAmount());
+              holder.tvMain.setOnClickListener(new View.OnClickListener() {
+                  @Override
+                  public void onClick(View view) {
+                      holder.tvTrans.setVisibility(View.VISIBLE);
+                      holder.tvdesc.setText(mWallet.get(position).getTransactionDesc());
+                  }
+              });
+
           }
 
         }
@@ -396,13 +413,17 @@ public class WalletActivity extends BaseActivity implements WalletIView {
         }
 
         public class ViewHolder extends RecyclerView.ViewHolder {
-            public TextView tvId, tvAmountVal, tvDateVal;
+            public TextView tvId, tvAmountVal, tvDateVal,tvdesc;
+            public LinearLayout tvTrans,tvMain;
 
             public ViewHolder(View itemView) {
                 super(itemView);
                 tvId = itemView.findViewById(R.id.tvId);
                 tvAmountVal = itemView.findViewById(R.id.tvAmt);
                 tvDateVal = itemView.findViewById(R.id.tvDate);
+                tvdesc=itemView.findViewById(R.id.tvDesc);
+                tvMain=itemView.findViewById(R.id.tvMain);
+                tvTrans=itemView.findViewById(R.id.tvTransDesc);
             }
         }
     }

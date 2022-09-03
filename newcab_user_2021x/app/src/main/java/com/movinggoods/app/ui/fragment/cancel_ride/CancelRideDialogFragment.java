@@ -24,10 +24,12 @@ import com.movinggoods.app.common.CancelRequestInterface;
 import com.movinggoods.app.data.SharedHelper;
 import com.movinggoods.app.data.network.model.CancelResponse;
 import com.movinggoods.app.data.network.model.Datum;
+import com.movinggoods.app.data.network.model.User;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.logging.Handler;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
@@ -56,6 +58,8 @@ public class CancelRideDialogFragment extends BaseBottomSheetDialogFragment impl
     private ReasonAdapter adapter;
     private int last_selected_location = -1;
 
+    private int userRole;
+
     private CancelRidePresenter<CancelRideDialogFragment> presenter = new CancelRidePresenter<>();
     private CancelRequestInterface callback;
 
@@ -77,6 +81,7 @@ public class CancelRideDialogFragment extends BaseBottomSheetDialogFragment impl
     public void initView(View view) {
         ButterKnife.bind(this, view);
         presenter.attachView(this);
+        presenter.getUserInfo();
         adapter = new ReasonAdapter(cancelResponseList);
         RecyclerView.LayoutManager mLayoutManager = new LinearLayoutManager
                 (getActivity(), LinearLayoutManager.VERTICAL, false);
@@ -84,13 +89,16 @@ public class CancelRideDialogFragment extends BaseBottomSheetDialogFragment impl
         rcvReason.setItemAnimator(new DefaultItemAnimator());
         rcvReason.setAdapter(adapter);
 
-        if(cancelCharge != 0){
-            cancelNote.setVisibility(View.VISIBLE);
-            cancelNote.setText( String.format(getString(R.string.cancel_charge_note) + SharedHelper.getKey(getContext(), "currency") + " " +cancelCharge));
-        }
+//        Commented by Manisha date-02/09/2022
+//        if(cancelCharge != 0){
+//            cancelNote.setVisibility(View.VISIBLE);
+//            cancelNote.setText( String.format(getString(R.string.cancel_charge_note) + SharedHelper.getKey(getContext(), "currency") + " " +cancelCharge));
+//        }
+//        End of Commennt
 
 
-        presenter.getReasons();
+
+      presenter.getReasons();
     }
 
     @OnClick({R.id.dismiss, R.id.submit})
@@ -173,6 +181,27 @@ public class CancelRideDialogFragment extends BaseBottomSheetDialogFragment impl
         handleError(e);
     }
 
+    /** Added by Manisha
+     * date-02/09/2022
+     * Reason - To hide Cancel charge note for Enterprise user
+     */
+    @Override
+    public void onSuccess(User user) {
+        userRole = user.getUserRole();
+        if(cancelCharge != 0){
+            if(userRole == 1){
+                cancelNote.setVisibility(View.GONE);
+                // cancelNote.setText(String.format(getString(R.string.cancel_charge_note) + SharedHelper.getKey(getContext(), "currency") + " " + cancelCharge));
+            }else {
+                cancelNote.setVisibility(View.VISIBLE);
+                cancelNote.setText(String.format(getString(R.string.cancel_charge_note) + SharedHelper.getKey(getContext(), "currency") + " " + cancelCharge));
+            }
+        }
+    }
+    /**
+     * End of added code
+     */
+    
     @Override
     public void onDestroyView() {
         presenter.onDetach();

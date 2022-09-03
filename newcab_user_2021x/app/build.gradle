@@ -18,13 +18,13 @@ android {
             storePassword 'adyant1'
             keyAlias 'key0'
             keyPassword 'adyant1'
-            storeFile file('D:\\work\\Android Workspace\\New\\newcab_user_2021x\\jks\\NewUserKey.jks')
+            storeFile file('D:\\work\\ASL  Proj\\New\\newcab_user_2021x\\jks\\NewUserKey.jks')
             // End of code addition
         }
         release {
             keyAlias 'key0'
             keyPassword 'adyant1'
-            storeFile file('D:\\work\\Android Workspace\\New\\newcab_user_2021x\\jks\\NewUserKey.jks')
+            storeFile file('D:\\work\\ASL  Proj\\New\\newcab_user_2021x\\jks\\NewUserKey.jks')
             storePassword 'adyant1'
         }
     }

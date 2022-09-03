@@ -170,7 +170,6 @@ public class PastTripFragment extends BaseFragment implements PastTripIView {
             ServiceType mService = datum.getServiceType();
             if (mService != null) {
                 holder.serviceType.setText(getNameResult(mService.getName()));
-
                 Glide.with(baseActivity())
                         .load(BuildConfig.BASE_IMAGE_URL+mService.getImage())
                         .apply(RequestOptions.placeholderOf(R.drawable.ic_car)

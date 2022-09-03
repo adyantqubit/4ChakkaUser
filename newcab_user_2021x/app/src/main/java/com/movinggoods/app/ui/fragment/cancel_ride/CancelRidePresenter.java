@@ -30,4 +30,14 @@ public class CancelRidePresenter<V extends CancelRideIView> extends BasePresente
                 .subscribeOn(Schedulers.io())
                 .subscribe(getMvpView()::onSuccess, getMvpView()::onReasonError));
     }
+
+    @Override
+    public void getUserInfo() {
+        getCompositeDisposable().add(APIClient
+                .getAPIClient()
+                .profile()
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(getMvpView()::onSuccess, getMvpView()::onError));
+    }
 }

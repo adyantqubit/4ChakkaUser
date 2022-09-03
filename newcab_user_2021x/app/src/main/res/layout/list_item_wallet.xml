@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@color/window_background"
     android:orientation="vertical">
 
     <LinearLayout
+        android:id="@+id/tvMain"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
@@ -25,10 +27,10 @@
             android:id="@+id/tvDate"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:gravity="center"
             android:text="@string/text_placeholder"
             android:textSize="@dimen/text_12"
-            android:layout_weight="1"
             android:textStyle="bold" />
 
         <TextView
@@ -39,8 +41,8 @@
             android:gravity="end"
             android:textSize="@dimen/text_12"
             android:textStyle="bold" />
-<!--            android:text="@string/pending"-->
-<!--            android:textColor="@color/orange"-->
+        <!--            android:text="@string/pending"-->
+        <!--            android:textColor="@color/orange"-->
 
 
         <ImageView
@@ -49,8 +51,8 @@
             android:layout_height="wrap_content"
             android:contentDescription="@string/app_name"
             android:gravity="end"
-            android:visibility="gone"/>
-<!--            app:srcCompat="@drawable/ic_remove" />-->
+            android:visibility="gone" />
+        <!--            app:srcCompat="@drawable/ic_remove" />-->
 
     </LinearLayout>
 
@@ -58,5 +60,31 @@
         android:layout_width="match_parent"
         android:layout_height="0.5dp"
         android:background="@color/grey" />
+
+    <LinearLayout
+        android:id="@+id/tvTransDesc"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/textView15"
+            android:layout_width="93dp"
+            android:layout_height="match_parent"
+            android:text="Description -"
+            android:textSize="@dimen/text_12"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvDesc"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="TextView"
+            android:textSize="@dimen/text_12"
+            android:textStyle="bold" />
+
+    </LinearLayout>
 
 </LinearLayout>
