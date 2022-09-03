@@ -277,14 +277,14 @@ public class MainActivity extends BaseActivity implements
 
     private boolean isStarted=false;
     private boolean isPickecup=false;
-    static boolean isActivityOpen=false;
-
-    public static boolean isActivityOpen(){
-        return MainActivity.isActivityOpen;
-    }
-    public static void isActivityOpen(boolean flag){
-        MainActivity.isActivityOpen=flag;
-    }
+//    static boolean isActivityOpen=false;
+//
+//    public static boolean isActivityOpen(){
+//        return MainActivity.isActivityOpen;
+//    }
+//    public static void isActivityOpen(boolean flag){
+//        MainActivity.isActivityOpen=flag;
+//    }
 
     @Override
     public int getLayoutId() {
@@ -835,7 +835,7 @@ public class MainActivity extends BaseActivity implements
             bsBehavior.setState(BottomSheetBehavior.STATE_COLLAPSED);
         else {
             if (isDoubleBackPressed) {
-                MainActivity.isActivityOpen(false);
+                //MainActivity.isActivityOpen(false);
                 super.onBackPressed();
                 return;
             }

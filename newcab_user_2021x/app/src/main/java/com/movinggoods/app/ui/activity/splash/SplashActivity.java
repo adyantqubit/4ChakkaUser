@@ -267,13 +267,13 @@ public class SplashActivity extends BaseActivity implements SplashIView,
         }
         else
 
-        if(MainActivity.isActivityOpen()==false) {
-            MainActivity.isActivityOpen(true);
+//        if(MainActivity.isActivityOpen()==false) {
+//            MainActivity.isActivityOpen(true);
             startActivity(new Intent(getApplicationContext(), MainActivity.class));
             finish();
-        }else {
-            finish();
-        }
+//        }else {
+//            finish();
+//        }
     }
 
     @Override
