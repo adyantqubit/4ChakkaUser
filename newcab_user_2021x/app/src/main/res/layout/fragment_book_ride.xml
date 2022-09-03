@@ -281,16 +281,19 @@
             <Button
                 android:id="@+id/cancel_estimation"
                 style="@style/MyButton.Primary"
+                android:textStyle="bold"
                 android:text="Cancel"
-                android:textStyle="bold"/>
+                android:textSize="16dp"
+                />
 
             <Button
                 android:id="@+id/ride_now"
                 style="@style/MyButton.Primary"
-
-                android:text="@string/ride_now"
                 android:backgroundTint="#1cba46"
-                android:textStyle="bold"/>
+                android:textStyle="bold"
+                android:text="@string/ride_now"
+                android:textSize="16dp"
+                />
 
         </LinearLayout>
 

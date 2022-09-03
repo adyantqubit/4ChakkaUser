@@ -115,6 +115,7 @@ import com.movinggoods.app.ui.activity.help.HelpActivity;
 import com.movinggoods.app.ui.activity.invite_friend.InviteFriendActivity;
 import com.movinggoods.app.ui.activity.location_pick.LocationPickActivity;
 import com.movinggoods.app.ui.activity.notification_manager.NotificationManagerActivity;
+import com.movinggoods.app.ui.activity.ongoing_rides.OngoingRideDetailActivity;
 import com.movinggoods.app.ui.activity.outstation.OutstationBookingActivity;
 import com.movinggoods.app.ui.activity.passbook.WalletHistoryActivity;
 import com.movinggoods.app.ui.activity.profile.ProfileActivity;
@@ -856,9 +857,15 @@ public class MainActivity extends BaseActivity implements
             case R.id.nav_your_trips:
                 startActivity(new Intent(this, YourTripActivity.class));
                 break;
+            /**
+            *Added by Ashish
+            */
+            case R.id.nav_ongoing_rides:
+                startActivity(new Intent(this, OngoingRideDetailActivity.class));
+                break;
             case R.id.nav_coupon:
-                Toasty.info(getApplicationContext(),"This feature is under development.",Toast.LENGTH_LONG).show();
-                //startActivity(new Intent(this, CouponActivity.class));
+                //Toasty.info(getApplicationContext(),"This feature is under development.",Toast.LENGTH_LONG).show();
+                startActivity(new Intent(this, CouponActivity.class));
                 break;
             case R.id.nav_wallet:
                 startActivity(new Intent(this, WalletActivity.class));
@@ -870,8 +877,8 @@ public class MainActivity extends BaseActivity implements
                 startActivity(new Intent(this, SettingsActivity.class));
                 break;
             case R.id.nav_help:
-                Toasty.info(getApplicationContext(),"This feature is in under development",Toast.LENGTH_LONG).show();
-                //startActivity(new Intent(this, HelpActivity.class));
+                //Toasty.info(getApplicationContext(),"This feature is in under development",Toast.LENGTH_LONG).show();
+                startActivity(new Intent(this, HelpActivity.class));
                 break;
             case R.id.nav_share:
                 shareApp();
@@ -1556,6 +1563,10 @@ public class MainActivity extends BaseActivity implements
 
     @Override
     public void onSuccess(@NonNull User user) {
+        int uRole=user.getUserRole();
+        if(uRole==1){
+            navigationView.getMenu().findItem(R.id.nav_ongoing_rides).setVisible(true);
+        }
         String userStatus=user.getBlocked();
         if(userStatus.equals("1")){
             try {

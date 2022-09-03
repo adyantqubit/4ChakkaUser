@@ -21,11 +21,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="180dp"
                 android:background="@drawable/gadi"
-                android:src="@drawable/gadi"
                 android:contentDescription="@string/app_name"
                 android:scaleType="centerCrop"
-                android:transitionName="static_map"
-                tools:ignore="UnusedAttribute" />
+                android:transitionName="static_map" />
 
             <LinearLayout
                 android:layout_width="match_parent"

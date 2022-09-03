@@ -5,6 +5,8 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.app.Fragment;
+import android.app.ProgressDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Color;
@@ -17,6 +19,8 @@ import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.text.Editable;
+import android.text.InputFilter;
 import android.text.TextUtils;
 import android.util.Base64;
 import android.util.Log;
@@ -184,8 +188,8 @@ public class BookRideFragment extends BaseFragment implements BookRideIView {
         customDialog=new CustomDialog(getContext());
         hideLoading();
         scaleView(viewCoupons, 0f, 0.9f);
-//added bu ashish
-//reason- implemented cancel button on estimated fare page
+        //added bu ashish
+        //reason- implemented cancel button on estimated fare page
         cancelEstimation.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -193,7 +197,7 @@ public class BookRideFragment extends BaseFragment implements BookRideIView {
                 getActivity().onBackPressed();
             }
         });
-// end of code additon        
+        // end of code additon
         return view;
     }
 
@@ -203,7 +207,6 @@ public class BookRideFragment extends BaseFragment implements BookRideIView {
             String serviceName = servicename;
             Service service = serviy;
             EstimateFare estimateFare = fare;
-
 
 //            estimatedPaymentMode.setText(SharedHelper.getKey());
             tv_baserate.setText(SharedHelper.getKey(getContext(), "currency") + " " +fare.getBasePrice()+"");
@@ -226,7 +229,7 @@ public class BookRideFragment extends BaseFragment implements BookRideIView {
                 int ii = estimatedFare.intValue();
                 tvEstimatedFare.setText(SharedHelper.getKey(getContext(), "currency") + " " +(ii));
 
-                if (walletAmount == 0) {
+                if (walletAmount <= 0) {
                     useWallet.setVisibility(View.GONE);
                     walletBalance.setVisibility(View.GONE);
                 } else {
@@ -294,19 +297,23 @@ public class BookRideFragment extends BaseFragment implements BookRideIView {
                 if (Objects.requireNonNull(RIDE_REQUEST.get(PAYMENT_MODE)).toString()
                         .equals(Constants.PaymentMode.CARD)) {
 
-                    if (RIDE_REQUEST.containsKey(CARD_LAST_FOUR))
+                    if (RIDE_REQUEST.containsKey(CARD_LAST_FOUR)) {
+
                         sendRequest();
-                    else
+                    }
+                    else {
                         Toast.makeText(getActivity().getApplicationContext(),
-                                getResources().getString(R.string.choose_card), Toast.LENGTH_SHORT)
+                                        getResources().getString(R.string.choose_card), Toast.LENGTH_SHORT)
                                 .show();
+                    }
                 }
                 else  if (Objects.requireNonNull(RIDE_REQUEST.get(PAYMENT_MODE)).toString()
                         .equals(Constants.PaymentMode.CASH)) {
                         sendRequest();
                 }
-            } else
-                    sendRequest();
+            } else {
+                sendRequest();
+            }
                 break;
             case R.id.view_coupons:
                 Toasty.info(getContext(),"This feature is under development",Toast.LENGTH_LONG).show();
@@ -370,6 +377,10 @@ public class BookRideFragment extends BaseFragment implements BookRideIView {
         window.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
         return couponDialog;
     }
+/**
+ * Commented by Ashish on 29-08-2022
+ * Reason- To implement receiver's phone number option at the time of booking of ride
+ */
 
 //    public void sendRequest() {
 //        HashMap<String, Object> map = new HashMap<>(RIDE_REQUEST);
@@ -393,10 +404,19 @@ public class BookRideFragment extends BaseFragment implements BookRideIView {
 //        }
 //
 //    }
+    /**
+     * End of comment
+      */
 
+    /**
+     * Added by Ashish on 29-08-2022
+     * Reason- Implemented to provide receivers phone no at booking time
+     */
     public void sendRequest() {
 
         final EditText receiversContact = new EditText(getContext());
+
+        receiversContact.setFilters(new InputFilter[] {new InputFilter.LengthFilter(10)});
         final AlertDialog dialog = new AlertDialog.Builder(getContext())
                 .setTitle("Contact information")
                 .setMessage("Enter Receiver's Contact Number")
@@ -473,8 +493,12 @@ public class BookRideFragment extends BaseFragment implements BookRideIView {
                 }
             }
         });
-
     }
+
+    /**
+     * End of code addition
+     */
+
     @Override
     public void onSuccess(@NonNull Object object) {
         try {

@@ -148,7 +148,7 @@ public class Provider {
     }
 
     public String getAvatar() {
-        return BuildConfig.BASE_URL + "storage/" + avatar;
+        return BuildConfig.BASE_IMAGE_URL +  avatar;
     }
 
     public void setAvatar(String avatar) {

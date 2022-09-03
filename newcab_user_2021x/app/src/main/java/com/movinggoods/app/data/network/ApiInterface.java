@@ -297,6 +297,11 @@ public interface ApiInterface {
     @FormUrlEncoded
     @POST("api/user/payu/response")
     Observable<CheckSumData> payuMoneyChecksum();
+	/**
+	*Added By Ashish
+	*/
+    @GET("api/user/ongoing_rides")
+    Observable<List<Datum>> ongoingRides();
 
     Completable verifyReferralCode(String referral_code);
 

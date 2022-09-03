@@ -76,7 +76,7 @@ public class HelpActivity extends BaseActivity implements HelpIView {
                 sendMail();
                 break;
             case R.id.web:
-                startActivity(new Intent(Intent.ACTION_VIEW).setData(Uri.parse("https://srsride.in/")));
+                startActivity(new Intent(Intent.ACTION_VIEW).setData(Uri.parse("https://4chakka.co.in/contact")));
                 break;
         }
     }

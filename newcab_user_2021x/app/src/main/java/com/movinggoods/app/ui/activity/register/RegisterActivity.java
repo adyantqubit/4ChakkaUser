@@ -345,9 +345,9 @@ public class RegisterActivity extends BaseActivity implements RegisterIView {
                     //registerPresenter.otp(map);
                 }
                 break;
-//            case R.id.lblTerms:
-//               // showTermsConditionsDialog();
-//                break;
+            case R.id.lblTerms:
+                showTermsConditionsDialog();
+                break;
         }
     }
 
@@ -600,31 +600,6 @@ public class RegisterActivity extends BaseActivity implements RegisterIView {
 
             return false;
         }
-
-        /*
-         Added by Manisha Sahu
-         Date - 03/08/2022
-         Reason - To check whether FirmName and FirmAddress Fields are filled or not
-         */
-        else if (Enterprise_user.isChecked())
-        {
-            if (firmName.getText().toString().isEmpty()) {
-                firmName.setError(getString(R.string.invalid_firm_name));
-                firmName.requestFocus();
-                return false;
-            }
-            if (firmAddress.getText().toString().isEmpty()) {
-                firmAddress.setError(getString(R.string.invalid_firm_address));
-                firmAddress.requestFocus();
-                return false;
-            }
-         return true;
-        }
-        /*
-            End of Added code*/
-
-
-
         else if (SharedHelper.getKey(this, "device_token").isEmpty()) {
             FirebaseInstanceId.getInstance().getInstanceId().addOnCompleteListener(task -> {
                 if (!task.isSuccessful()) {
@@ -641,9 +616,34 @@ public class RegisterActivity extends BaseActivity implements RegisterIView {
             Toast.makeText(this, getString(R.string.invalid_device_id), Toast.LENGTH_SHORT).show();
             return false;
         } else if (!chkTerms.isChecked()) {
-            Toast.makeText(this, getString(R.string.please_accept_terms_condition), Toast.LENGTH_SHORT).show();
+            Toasty.error(this, getString(R.string.please_accept_terms_condition), Toast.LENGTH_SHORT).show();
             return false;
         }
+        /*
+         Added by Manisha Sahu
+         Date - 03/08/2022
+         Reason - To check whether FirmName and FirmAddress Fields are filled or not
+         */
+        else if (Enterprise_user.isChecked())
+        {
+            if (firmName.getText().toString().isEmpty()) {
+                firmName.setError(getString(R.string.invalid_firm_name));
+                firmName.requestFocus();
+                return false;
+            }else if (firmAddress.getText().toString().isEmpty()) {
+                firmAddress.setError(getString(R.string.invalid_firm_address));
+                firmAddress.requestFocus();
+                return false;
+            }else {
+                return true;
+            }
+        }
+        /*
+            End of Added code*/
+
+
+
+
 
 //        else if (isEmailAvailable) {
 //            if (BuildConfig.DEBUG) {

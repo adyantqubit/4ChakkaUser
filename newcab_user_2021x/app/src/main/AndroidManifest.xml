@@ -26,7 +26,7 @@
         android:configChanges="locale"
         android:fullBackupContent="@xml/backup_descriptor"
         android:hardwareAccelerated="true"
-        android:icon="@mipmap/ic_launcher_3"
+        android:icon="@mipmap/ic_launcher_4"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_3"
         android:supportsRtl="true"
@@ -199,6 +199,16 @@
         <activity
             android:name=".ui.activity.your_trips.YourTripActivity"
             android:label="@string/your_trips"
+            android:parentActivityName=".ui.activity.main.MainActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar" >
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="com.movinggoods.app.ui.activity.main.MainActivity" />
+        </activity>
+        <activity
+            android:name=".ui.activity.ongoing_rides.OngoingRideDetailActivity"
+            android:label="Ongoing Rides"
             android:parentActivityName=".ui.activity.main.MainActivity"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" >

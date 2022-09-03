@@ -1,4 +1,3 @@
-
 <resources>
 
     <string name="nav_header_desc">Navigation header</string>
@@ -93,7 +92,7 @@
     <string name="change_password">Change Password</string>
     <string name="support">Support</string>
     <string name="our_team_persons_will_contact_you_soon">Our team persons will contact you soon!</string>
-
+    <string name="support_text">Please call us or visit our website for any query</string>
     <string name="past">Past</string>
     <string name="upcoming">Upcoming</string>
     <string name="wallet_history">Wallet History</string>
@@ -436,7 +435,6 @@
     <string name="note_description">Your Request Address is incomplete. Please choose a location from the list of suggestions as you enter.</string>
     <string name="google_signin_server_client_id" translatable="false">881942771352-4jjn45ekdmjtrjf0o5djrhd43i6ob33e.apps.googleusercontent.com</string>
     <string name="select_your_date_of_birth">Select your date of birth</string>
-
 
 
 </resources>
