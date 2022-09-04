@@ -696,7 +696,8 @@ public class MainActivity extends BaseActivity implements
 
             case SERVICE:
                 ivBack.setVisibility(View.VISIBLE);
-                menu.setVisibility(View.GONE);
+//                menu.setVisibility(View.GONE);
+                menu.setVisibility(View.VISIBLE);
                 updatePaymentEntities();
                 changeFragment(null);
                 mGoogleMap.clear();
@@ -704,6 +705,7 @@ public class MainActivity extends BaseActivity implements
                 changeFragment(new BookRideFragment());
                 break;
             case SEARCHING:
+                menu.setVisibility(View.VISIBLE);
                 pickLocationLayout.setVisibility(View.GONE);
                 updatePaymentEntities();
                 SearchingFragment searchingFragment = new SearchingFragment();
@@ -723,11 +725,13 @@ public class MainActivity extends BaseActivity implements
                 changeFragment(new ServiceFlowFragment());
                 break;
             case ARRIVED:
+                menu.setVisibility(View.VISIBLE);
                 pickLocationLayout.setVisibility(View.GONE);
                 changeDestination.setEnabled(false);
                 changeFragment(new ServiceFlowFragment());
                 break;
             case PICKED_UP:
+                menu.setVisibility(View.VISIBLE);
                 pickLocationLayout.setVisibility(View.GONE);
 
                 if((DATUM.getServicerequired().equals("rental")||(DATUM.getServicerequired().equals("outstation"))))
@@ -742,12 +746,16 @@ public class MainActivity extends BaseActivity implements
                 changeFragment(flow);
                 break;
             case DROPPED:
+                menu.setVisibility(View.VISIBLE);
+                break;
             case COMPLETED:
+                menu.setVisibility(View.VISIBLE);
                 pickLocationLayout.setVisibility(View.GONE);
                 llChangeLocation.setVisibility(View.GONE);
                 changeFragment(new InvoiceFragment());
                 break;
             case RATING:
+                menu.setVisibility(View.VISIBLE);
                 changeFragment(null);
                 if (DATUM != null)
                     FirebaseMessaging.getInstance().unsubscribeFromTopic(String.valueOf(DATUM.getId()));
@@ -1391,7 +1399,7 @@ public class MainActivity extends BaseActivity implements
 
             changeDestination.setEnabled(false);
 
-            findViewById(R.id.menu_app).setVisibility(View.GONE);
+            //findViewById(R.id.menu_app).setVisibility(View.GONE);
             findViewById(R.id.con_out_rental).setVisibility(View.GONE);
             if (fragment instanceof BookRideFragment || fragment instanceof ServiceTypesFragment ||
                     fragment instanceof ServiceFlowFragment || fragment instanceof RateCardFragment)

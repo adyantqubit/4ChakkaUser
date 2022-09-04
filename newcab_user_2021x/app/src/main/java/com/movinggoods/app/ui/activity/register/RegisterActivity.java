@@ -508,14 +508,9 @@ public class RegisterActivity extends BaseActivity implements RegisterIView {
             return false;
         }
         /** Added by- Ashish on 08-06-2022
-         *  Reason- validation to check the age of customer that should be between 18 and 60 years.
+         *  Reason- validation to check the age of customer that should be more than 18 years.
          */
-        else if(years>max_age){
-            Bob.setError("Age can not be more than 60 years");
-            Bob.requestFocus();
-            Toasty.error(this, "Age can not be more than 60 years", Toast.LENGTH_SHORT).show();
-            return false;
-        }
+
         else if(years<min_age){
             Bob.setError("Age can not be less than 18 years");
             Bob.requestFocus();
