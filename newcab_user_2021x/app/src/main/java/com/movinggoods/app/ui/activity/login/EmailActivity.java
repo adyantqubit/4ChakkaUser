@@ -227,6 +227,11 @@ public class EmailActivity extends BaseActivity implements LoginIView, GoogleApi
         if(result.isSuccess()){
             gotoProfile();
         }else{
+            try{
+                hideLoading();
+            }catch (Exception e){
+
+            }
             Toast.makeText(getApplicationContext(),"Sign in cancel",Toast.LENGTH_LONG).show();
         }
     }

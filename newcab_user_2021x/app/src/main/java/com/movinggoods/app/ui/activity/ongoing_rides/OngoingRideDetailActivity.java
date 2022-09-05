@@ -99,6 +99,7 @@ public class OngoingRideDetailActivity extends BaseActivity implements OngoingRi
         unbinder = ButterKnife.bind(this);
         presenter.attachView(this);
         setTitle("Ongoing Rides");
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         error.setText(getString(R.string.no_past_found));
         adapter = new OngoingRideDetailActivity.TripAdapter(list);
         RecyclerView.LayoutManager mLayoutManager = new LinearLayoutManager
@@ -108,6 +109,16 @@ public class OngoingRideDetailActivity extends BaseActivity implements OngoingRi
         presenter.getOngoingRideDetails();
     }
 
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        switch (item.getItemId()) {
+            case android.R.id.home:
+                onBackPressed();
+                return true;
+            default:
+                return super.onOptionsItemSelected(item);
+        }
+    }
     @Override
     public void onSuccess(List<Datum> datumList) {
         progressBar.setVisibility(View.GONE);
@@ -157,6 +168,10 @@ public class OngoingRideDetailActivity extends BaseActivity implements OngoingRi
             return new OngoingRideDetailActivity.TripAdapter.MyViewHolder(LayoutInflater.from(parent.getContext())
                     .inflate(R.layout.list_item_ongoing_ride, parent, false));
         }
+
+
+
+
 
         @SuppressLint("SetTextI18n")
         @Override

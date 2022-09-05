@@ -23,7 +23,7 @@
         <item name="windowNoTitle">true</item>
     </style>
     <style name="MenuItemTextAppearance" parent="com_facebook_button">
-        <item name="android:textColor">#000</item> // replace this value with your desired menu item color.
+        <item name="android:textColor">#fff</item> // replace this value with your desired menu item color.
     </style>
     <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
 

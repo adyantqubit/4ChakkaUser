@@ -636,10 +636,6 @@ public class RegisterActivity extends BaseActivity implements RegisterIView {
         /*
             End of Added code*/
 
-
-
-
-
 //        else if (isEmailAvailable) {
 //            if (BuildConfig.DEBUG) {
 ////                password.setText(null);

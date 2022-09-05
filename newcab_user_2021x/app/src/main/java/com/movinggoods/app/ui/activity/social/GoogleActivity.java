@@ -53,6 +53,11 @@ public class GoogleActivity extends BaseActivity implements SocialIView, GoogleA
 
     @Override
     public void onBackPressed() {
+        try{
+            hideLoading();
+        }catch(Exception e){
+
+        }
         super.onBackPressed();
         startActivity(new Intent(GoogleActivity.this,EmailActivity.class));
         finish();
@@ -67,8 +72,6 @@ public class GoogleActivity extends BaseActivity implements SocialIView, GoogleA
         map.put("device_token", SharedHelper.getKey(this, "device_token"));
         map.put("device_id", SharedHelper.getKey(this, "device_id"));
         map.put("device_type", BuildConfig.DEVICE_TYPE);
-
-
 
         gso =  new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
                 .requestEmail()
@@ -197,6 +200,12 @@ public class GoogleActivity extends BaseActivity implements SocialIView, GoogleA
 
     @Override
     public void onError(Throwable e) {
+        try{
+            hideLoading();
+
+        }catch (Exception e1){
+
+        }
         //startActivity(new Intent(GoogleActivity.this,EmailActivity.class));
         finish();
     }
