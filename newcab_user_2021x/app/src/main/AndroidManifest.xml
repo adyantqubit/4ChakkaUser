@@ -211,7 +211,7 @@
             android:label="Ongoing Rides"
             android:parentActivityName=".ui.activity.main.MainActivity"
             android:screenOrientation="portrait"
-            android:theme="@style/AppTheme.NoActionBar" >
+             >
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value="com.movinggoods.app.ui.activity.main.MainActivity" />
@@ -261,7 +261,7 @@
         <activity
             android:name=".ui.activity.location_pick.LocationPickActivity"
             android:parentActivityName=".ui.activity.main.MainActivity"
-            android:theme="@style/AppTheme.NoActionBar"
+
             android:screenOrientation="portrait">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
@@ -319,9 +319,12 @@
             </intent-filter>
         </receiver>
 
+<!--        <meta-data-->
+<!--            android:name="com.razorpay.ApiKey"-->
+<!--            android:value="rzp_test_FoAvhHF2ENMYcb" />-->
         <meta-data
             android:name="com.razorpay.ApiKey"
-            android:value="rzp_test_FoAvhHF2ENMYcb" />
+            android:value="rzp_live_NOb5Em7uxXZF67" />
         <meta-data
             android:name="preloaded_fonts"
             android:resource="@array/preloaded_fonts" />

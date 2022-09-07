@@ -746,8 +746,6 @@ public class MainActivity extends BaseActivity implements
                 changeFragment(flow);
                 break;
             case DROPPED:
-                menu.setVisibility(View.VISIBLE);
-                break;
             case COMPLETED:
                 menu.setVisibility(View.VISIBLE);
                 pickLocationLayout.setVisibility(View.GONE);

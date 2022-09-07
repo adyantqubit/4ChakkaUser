@@ -46,7 +46,8 @@
                     android:padding="12dp"
                     android:textAlignment="center"
                     android:textColor="@color/colorPrimary"
-                    android:textSize="43sp" />
+                    android:textSize="43sp"
+                    />
 
             </LinearLayout>
 
@@ -55,7 +56,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_margin="8dp"
-                app:cardCornerRadius="2dp">
+                app:cardCornerRadius="2dp"
+                android:visibility="gone">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -147,7 +149,8 @@
                 android:layout_width="match_parent"
                 android:backgroundTint="#1cba46"
                 android:text="@string/add_amount"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:visibility="gone"/>
 
             <!--Added by Manisha Date-31/08/2022-->
             <androidx.cardview.widget.CardView

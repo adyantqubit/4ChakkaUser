@@ -119,8 +119,8 @@ public class LocationPickActivity extends BaseActivity
 
     @BindView(R.id.appbar)
     AppBarLayout appbar;
-    @BindView(R.id.toolbar)
-    Toolbar toolbar;
+//    @BindView(R.id.toolbar)
+//    Toolbar toolbar;
     @BindView(R.id.source)
     EditText source;
     @BindView(R.id.destination)
@@ -274,7 +274,7 @@ public class LocationPickActivity extends BaseActivity
         buildGoogleApiClient();
         ButterKnife.bind(this);
         presenter.attachView(this);
-        setSupportActionBar(toolbar);
+       // setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
         // Configura o google places
