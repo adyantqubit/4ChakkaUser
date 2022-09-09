@@ -169,10 +169,6 @@ public class OngoingRideDetailActivity extends BaseActivity implements OngoingRi
                     .inflate(R.layout.list_item_ongoing_ride, parent, false));
         }
 
-
-
-
-
         @SuppressLint("SetTextI18n")
         @Override
         public void onBindViewHolder(@NonNull OngoingRideDetailActivity.TripAdapter.MyViewHolder holder, int position) {
