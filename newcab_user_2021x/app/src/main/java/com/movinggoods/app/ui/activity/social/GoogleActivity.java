@@ -106,7 +106,7 @@ public class GoogleActivity extends BaseActivity implements SocialIView, GoogleA
             GoogleSignInAccount account=result.getSignInAccount();
             String  userName=account.getDisplayName();
             String  userEmail=account.getEmail();
-            //added bu ashish
+            //added by ashish
             String mobileNo=account.toString();
             String accountDetails=account.getAccount().toString();
             //end of addition
@@ -117,10 +117,22 @@ public class GoogleActivity extends BaseActivity implements SocialIView, GoogleA
 
 
             String[] arr=userName.split(" ");
-
-            String fname=arr[0];
-            String lname=arr[1];
-
+            /**
+             * modified by ashish on 08-09-2022
+             * Reason- to split fullname to first name and half name
+             */
+            String fname = " ";
+            String lname = "_";
+            if(arr.length>1) {
+                 fname = arr[0];
+                 lname = arr[1];
+            }
+            else if(arr.length==1){
+                fname = arr[0];
+            }
+            /**
+             * End of code modification
+             */
             Log.d("userName1",":::"+userName);
             Log.d("userEmail1",":::"+userEmail);
             Log.d("userId1",":::"+userId);
@@ -138,16 +150,10 @@ public class GoogleActivity extends BaseActivity implements SocialIView, GoogleA
             map.put("gender", "Male");
             map.put("login_by", "google");
 
-
-
             showLoading();
             presenter.socialsignup(map);
-
-
-
-
         }else{
-            Toasty.error(this,"Already register email").show();
+            Toasty.error(this,"Already register email",Toast.LENGTH_LONG).show();
             gotoMainActivity();
         }
     }

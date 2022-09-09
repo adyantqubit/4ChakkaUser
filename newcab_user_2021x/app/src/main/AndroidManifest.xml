@@ -319,9 +319,11 @@
             </intent-filter>
         </receiver>
 
+<!--        test-->
 <!--        <meta-data-->
 <!--            android:name="com.razorpay.ApiKey"-->
 <!--            android:value="rzp_test_FoAvhHF2ENMYcb" />-->
+<!--        live-->
         <meta-data
             android:name="com.razorpay.ApiKey"
             android:value="rzp_live_NOb5Em7uxXZF67" />
