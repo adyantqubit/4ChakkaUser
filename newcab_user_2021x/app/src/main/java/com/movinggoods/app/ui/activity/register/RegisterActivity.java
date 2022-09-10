@@ -407,7 +407,18 @@ public class RegisterActivity extends BaseActivity implements RegisterIView {
 
         String password1 = password.getText().toString();
 
-        if (TextUtils.isEmpty(password1) || password.getText().toString().length() < 8) {
+        /**
+         * Commented by Manisha Date-10/09/2022
+         */
+//        if (TextUtils.isEmpty(password1) || password.getText().toString().length() < 8)
+        //End of comment
+
+        /**
+         * Added by Manisha Date-10/09/2022
+         */
+            if (TextUtils.isEmpty(password1) )
+         //End of added code
+        {
             password.setError(getString(R.string.invalid_password));
             password.requestFocus();
             return;
@@ -546,23 +557,32 @@ public class RegisterActivity extends BaseActivity implements RegisterIView {
             password.setError(getString(R.string.invalid_password));
             password.requestFocus();
             return false;
-        } else if ((password.getText().toString().length() < 8) || (password.getText().toString().length() > 12)) {
-            password.setError(getString(R.string.invalid_password_length));
-            password.requestFocus();
-            return false;
         }
+  /**
+  * Commented by Manisha Date-10/09/2022
+  * Reason - To remove validation from Password text field
+  */
+//        else if ((password.getText().toString().length() < 8) || (password.getText().toString().length() > 12)) {
+//            password.setError(getString(R.string.invalid_password_length));
+//            password.requestFocus();
+//            return false;
+//        }
         /**
          * Added by- Ashish on 18-06-2022
          * Reason- Code that asks user to write combination of lettters,numbers, small caps,caps and special symbol
          */
-        else if (!password.getText().toString().matches( "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=])(?=\\S+$).{8,20}$"  )) {
-            password.setError(getString(R.string.invalid_password_structure));
-            password.requestFocus();
-            return false;
-        }
+//        else if (!password.getText().toString().matches( "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=])(?=\\S+$).{8,20}$"  )) {
+//            password.setError(getString(R.string.invalid_password_structure));
+//            password.requestFocus();
+//            return false;
+//        }
         /**
          * End of code addition
          */
+/**
+ * End of Comment by Manisha
+ */
+
         else if (passwordConfirmation.getText().toString().isEmpty()) {
 
             passwordConfirmation.setError(getString(R.string.invalid_confirm_password));
