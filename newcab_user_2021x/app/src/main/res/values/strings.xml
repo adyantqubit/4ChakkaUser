@@ -285,7 +285,15 @@
     <string name="percent15">15 %</string>
     <string name="percent20">20 %</string>
     <string name="amt_placeholder">$ XX.xx</string>
-    <string name="distance_placeholder">XX.xx Km</string>
+
+<!--    Commented by Manisha date-15/09/2022-->
+<!--    <string name="distance_placeholder">XX.xx Km</string>-->
+
+    <!--    Added by Manisha Date-15/09/2022
+          Issue - 4ch-26
+          Reason - loading time on total distance XX.xx should not shown -->
+    <string name="distance_placeholder" translatable="false">Calculating Distance</string>
+
     <string name="time_placeholder">XX.xx min</string>
     <string name="text_placeholder">XX xx XX xx</string>
     <string name="tips">Tips</string>
