@@ -233,7 +233,15 @@ public class ProfileActivity extends BaseActivity implements ProfileIView {
             lastName.setText(lastName.getText().toString().trim());
         }
         if (userAvatar == null && imgFile == null) {
-            Toast.makeText(this, "\n" + "Please submit your profile picture1", Toast.LENGTH_SHORT).show();
+            //Commented by Manisha Date-17/09/2022
+//            Toast.makeText(this, "\n" + "Please submit your profile picture1", Toast.LENGTH_SHORT).show();
+
+            /**
+             * Added by Manisha Date-17/09/2022
+             * Issue-4ch-15
+             * need to remove 1 from message
+             */
+            Toast.makeText(this, "\n" + "Please submit your profile picture", Toast.LENGTH_SHORT).show();
         } 
         //commented by - ashish
         // reason- should not update email
@@ -431,7 +439,11 @@ public class ProfileActivity extends BaseActivity implements ProfileIView {
 //        } catch (Exception e) {
 //            e.printStackTrace();
 //        }
-        finish();
+
+        //Commented by Manisha Date-17/09/2022
+        //finish();
+        //End of comment
+
         //Added by ashish
         Intent intent =new Intent(ProfileActivity.this, MainActivity.class);
         intent.putExtra("avatar", BuildConfig.BASE_IMAGE_URL + user.getPicture());
@@ -439,6 +451,11 @@ public class ProfileActivity extends BaseActivity implements ProfileIView {
         startActivity(intent);
         //end of code addition
         Toasty.success(this, getText(R.string.profile_updated), Toast.LENGTH_SHORT).show();
+        /**Added by Manisha Date-17/09/2022
+        *Issue - 4ch-25
+        *Reason-  When user login via google oauth profile pic not shown on profile.*/
+        finish();
+        //End of Added code
     }
 
     @Override
