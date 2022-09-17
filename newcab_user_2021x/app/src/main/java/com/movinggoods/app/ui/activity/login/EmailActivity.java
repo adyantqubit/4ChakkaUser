@@ -137,6 +137,16 @@ public class EmailActivity extends BaseActivity implements LoginIView, GoogleApi
 
 
          findViewById(R.id.imageView2).setOnClickListener(view -> {
+             /**
+              * Added by Manisha Date-12/09/2022
+              * Reason - To show proper error message on phone icon or email icon selected and text field is empty
+              */
+             if(email.getError()!=null && !email.getError().toString().isEmpty()){
+                 email.setError(null);
+             }
+             /**
+              * End of added code
+              */
              ((TextInputLayout)findViewById(R.id.textInputLayout)).setHint("Email");
              ((EditText)findViewById(R.id.email)).setText("");
              ((ImageView)findViewById(R.id.imageView)).setBackgroundResource(R.drawable.button_round_white);
@@ -147,6 +157,16 @@ public class EmailActivity extends BaseActivity implements LoginIView, GoogleApi
                     num=pk;
          });
          findViewById(R.id.imageView).setOnClickListener(view -> {
+             /**
+              * Added by Manisha Date-12/09/2022
+              * Reason - To show proper error message on phone icon or email icon selected and text field is empty
+              */
+             if(email.getError()!=null && !email.getError().toString().isEmpty()){
+                 email.setError(null);
+             }
+             /**
+              * End of added code
+              */
              ((TextInputLayout)findViewById(R.id.textInputLayout)).setHint("Phone number");
              ((EditText)findViewById(R.id.email)).setText("");
              ((ImageView)findViewById(R.id.imageView)).setBackgroundResource(R.drawable.button_round_accent);
@@ -283,11 +303,32 @@ public class EmailActivity extends BaseActivity implements LoginIView, GoogleApi
                 pass.requestFocus();
                 return;
             }
-          if (pass.getText().toString().length() < 8) {
+
+            /**
+             * Commented by Manisha Date-12/09/2022
+             * Reason - To remove validation from password field
+             */
+//          if (pass.getText().toString().length() < 8) {
+//              pass.setError(getString(R.string.invalid_password_length));
+//              pass.requestFocus();
+//                return ;
+//            }
+            /**
+             * End of comment
+             */
+
+            /**
+             * Added by Manisha Date-15/09/2022
+             * Reason - To set password validation of min length 5
+             */
+            if (pass.getText().toString().length() < 5) {
               pass.setError(getString(R.string.invalid_password_length));
               pass.requestFocus();
                 return ;
             }
+            /**
+             * End of added code
+             */
 
             if (SharedHelper.getKey(this, "device_token").isEmpty()) {
                 FirebaseInstanceId.getInstance().getInstanceId().addOnCompleteListener(task -> {

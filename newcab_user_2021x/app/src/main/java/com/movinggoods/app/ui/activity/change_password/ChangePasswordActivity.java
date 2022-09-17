@@ -77,10 +77,27 @@ public class ChangePasswordActivity extends BaseActivity implements ChangePasswo
             Toast.makeText(this, getString(R.string.invalid_password), Toast.LENGTH_SHORT).show();
             return;
         }
-        if ((password.getText().toString().trim().length() < 8) || (password.getText().toString().trim().length() > 12)) {
+        /**
+         * Commented by Manisha Date-15/09/2022
+         */
+//        if ((password.getText().toString().trim().length() < 8) || (password.getText().toString().trim().length() > 12)) {
+//            Toast.makeText(this, getString(R.string.invalid_password_length), Toast.LENGTH_SHORT).show();
+//            return;
+//        }
+        /**
+         * End of comment
+         */
+
+        /**   Added by Manisha Date-15/09/2022
+        * Issue - 4ch-46
+        * Reason - Need to remove password validation and set Password length between 5-15*/
+        if ((password.getText().toString().trim().length() < 5) || (password.getText().toString().trim().length() > 15)) {
             Toast.makeText(this, getString(R.string.invalid_password_length), Toast.LENGTH_SHORT).show();
             return;
         }
+        /**
+         * End of added code
+         */
         if (passwordConfirmation.getText().toString().trim().isEmpty()) {
             Toast.makeText(this, getString(R.string.invalid_confirm_password), Toast.LENGTH_SHORT).show();
             return;

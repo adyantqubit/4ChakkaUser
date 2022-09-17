@@ -414,9 +414,10 @@ public class RegisterActivity extends BaseActivity implements RegisterIView {
         //End of comment
 
         /**
-         * Added by Manisha Date-10/09/2022
+         * Modified by Manisha Date-15/09/2022
+         * Reason-To set password length min-5
          */
-            if (TextUtils.isEmpty(password1) )
+            if (TextUtils.isEmpty(password1) || password.getText().toString().length() < 5)
          //End of added code
         {
             password.setError(getString(R.string.invalid_password));
@@ -567,6 +568,20 @@ public class RegisterActivity extends BaseActivity implements RegisterIView {
 //            password.requestFocus();
 //            return false;
 //        }
+
+        /**
+         * Added by Manisha Date-15/09/2022
+         * Reason - To set password length min-5 max-15
+         */
+        else if ((password.getText().toString().length() < 5) || (password.getText().toString().length() > 15)) {
+            password.setError(getString(R.string.invalid_password_length));
+            password.requestFocus();
+            return false;
+        }
+        /**
+         * End of added code
+         */
+
         /**
          * Added by- Ashish on 18-06-2022
          * Reason- Code that asks user to write combination of lettters,numbers, small caps,caps and special symbol

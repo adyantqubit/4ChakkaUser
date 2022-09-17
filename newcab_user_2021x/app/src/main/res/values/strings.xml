@@ -190,7 +190,13 @@
     <string name="invalid_confirm_password">Please enter confirm password</string>
     <string name="password_should_be_same">Confirm Password should be same</string>
     <string name="invalid_password_structure">Password must be a combination of alphanumeric, capital, small letters with some special symbol(@#$%^+=).</string>
-    <string name="invalid_password_length">Passwords length must be 8 to 12 characters long</string>
+
+    <!--    Commented by Manisha Date-15/09/2022-->
+    <!--    <string name="invalid_password_length">Passwords length must be 8 to 12 characters long</string>-->
+    <!--    Added by Manisha Date-15/09/2022
+            Issue - 4ch-46
+            Reason - Need to remove password validation Password length between 5-15-->
+    <string name="invalid_password_length">Passwords length must be 5 to 15 characters long</string>
 
     <!--Added by-Manisha on 03-08-2022    -->
     <string name="invalid_firm_name">Please enter Firm name</string>
@@ -285,7 +291,15 @@
     <string name="percent15">15 %</string>
     <string name="percent20">20 %</string>
     <string name="amt_placeholder">$ XX.xx</string>
-    <string name="distance_placeholder">XX.xx Km</string>
+
+<!--    Commented by Manisha date-15/09/2022-->
+<!--    <string name="distance_placeholder">XX.xx Km</string>-->
+
+    <!--    Added by Manisha Date-15/09/2022
+          Issue - 4ch-26
+          Reason - loading time on total distance XX.xx should not shown -->
+    <string name="distance_placeholder" translatable="false">Calculating Distance</string>
+
     <string name="time_placeholder">XX.xx min</string>
     <string name="text_placeholder">XX xx XX xx</string>
     <string name="tips">Tips</string>

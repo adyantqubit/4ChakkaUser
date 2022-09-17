@@ -366,8 +366,8 @@ public class WalletActivity extends BaseActivity implements WalletIView {
 
                   @Override
                   public void onClick(View view) {
-
-                      holder.tvTrans.setVisibility(View.VISIBLE);
+                      //added by Manisha date-14/09/2022 Reason-To add toggle functionality in Transaction description
+                      holder.tvTrans.setVisibility(holder.tvTrans.getVisibility()==View.VISIBLE?View.GONE:View.VISIBLE);
                       holder.tvdesc.setText(mWallet.get(position).getTransactionDesc());
                   }
               });
@@ -379,8 +379,11 @@ public class WalletActivity extends BaseActivity implements WalletIView {
               holder.tvMain.setOnClickListener(new View.OnClickListener() {
                   @Override
                   public void onClick(View view) {
-                      holder.tvTrans.setVisibility(View.VISIBLE);
+                      //added by Manisha date-14/09/2022 Reason-To add toggle functionality in Transaction description
+                      holder.tvTrans.setVisibility(holder.tvTrans.getVisibility()==View.VISIBLE?View.GONE:View.VISIBLE);
+                      //End of added code
                       holder.tvdesc.setText(mWallet.get(position).getTransactionDesc());
+
                   }
               });
 

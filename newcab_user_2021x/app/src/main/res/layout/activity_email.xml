@@ -117,9 +117,9 @@
                     android:layout_height="wrap_content"
                     android:hint="@string/enter_your_password"
                     android:inputType="textPassword"
+                    android:maxLength="15"
                     android:textColor="@color/colorPrimaryText"
-                    android:maxLength="12"
-                    
+
                     android:textSize="@dimen/_12ssp" />
 
             </com.google.android.material.textfield.TextInputLayout>
