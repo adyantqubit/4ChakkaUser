@@ -198,11 +198,11 @@
                     android:enabled="true"
                     android:fontFamily="@font/clanpro_narrnews"
                     android:padding="12dp"
-                    android:textColor="@color/colorPrimaryText"
                     android:maxLines="1"
                     android:maxLength="10"
                     android:inputType="number"
-                    android:textSize="@dimen/text_18" />
+                    android:textSize="@dimen/text_18"
+                   />
 
                 <ImageView
                     android:id="@+id/qr_scan"

@@ -82,7 +82,7 @@ public class ForgotPasswordActivity extends BaseActivity implements ForgotPasswo
             //Toast.makeText(this, getString(R.string.invalid_password), Toast.LENGTH_SHORT).show();
             return;
         }
-        if (password.getText().toString().length() < 8) {
+        if (password.getText().toString().length() < 5) {
 
             password.setError(getString(R.string.invalid_password_length));
             password.requestFocus();
