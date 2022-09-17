@@ -186,9 +186,9 @@
                 android:textAppearance="@style/TextAppearance.AppCompat.Body1"
                 android:textColor="@color/colorSecondaryText" />
 
-            <FrameLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+<!--            <FrameLayout-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content">-->
 
                 <EditText
                     android:id="@+id/mobile"
@@ -201,8 +201,7 @@
                     android:maxLines="1"
                     android:maxLength="10"
                     android:inputType="number"
-                    android:textSize="@dimen/text_18"
-                   />
+                    android:textSize="@dimen/text_18" />
 
                 <ImageView
                     android:id="@+id/qr_scan"
@@ -211,9 +210,10 @@
                     android:layout_gravity="center|end"
                     android:layout_margin="@dimen/_5sdp"
                     android:contentDescription="@string/qr_scan"
-                    app:srcCompat="@drawable/ic_qr_code" />
+                    app:srcCompat="@drawable/ic_qr_code"
+                    android:visibility="gone"/>
 
-            </FrameLayout>
+<!--            </FrameLayout>-->
 
         </LinearLayout>
 

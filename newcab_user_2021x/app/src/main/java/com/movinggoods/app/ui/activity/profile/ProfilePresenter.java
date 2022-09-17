@@ -53,4 +53,14 @@ public class ProfilePresenter<V extends ProfileIView> extends BasePresenter<V> i
                 .subscribeOn(Schedulers.io())
                 .subscribe(getMvpView()::onSuccessPhoneNumber, getMvpView()::onVerifyPhoneNumberError));
     }
+
+    @Override
+    public void logout(String id) {
+        getCompositeDisposable().add(APIClient
+                .getAPIClient()
+                .logout(id)
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(getMvpView()::onSuccessLogout, getMvpView()::onError));
+    }
 }

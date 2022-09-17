@@ -2,6 +2,8 @@ package com.movinggoods.app.ui.activity.profile;
 
 import android.Manifest;
 import android.app.AlertDialog;
+import android.app.NotificationManager;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
@@ -32,6 +34,7 @@ import com.movinggoods.app.R;
 import com.movinggoods.app.base.BaseActivity;
 import com.movinggoods.app.data.SharedHelper;
 import com.movinggoods.app.data.network.model.User;
+import com.movinggoods.app.ui.activity.WelcomeActivityNew;
 import com.movinggoods.app.ui.activity.change_password.ChangePasswordActivity;
 import com.movinggoods.app.ui.activity.main.MainActivity;
 
@@ -83,6 +86,8 @@ public class ProfileActivity extends BaseActivity implements ProfileIView {
     ImageView ivQrScan;
     @BindView(R.id.gender)
     TextView gender;
+
+    private String dbMobile;
 
     public static final int REQUEST_PERMISSION = 100;
     private ProfilePresenter<ProfileActivity> profilePresenter = new ProfilePresenter<>();
@@ -388,6 +393,15 @@ public class ProfileActivity extends BaseActivity implements ProfileIView {
         firstName.setText(user.getFirstName());
         lastName.setText(user.getLastName());
         mobile.setText(user.getMobile());
+        /**
+         * Added by- Ashish on 17-09-2022
+         * Issue No- 4CH-31
+         * Reason-  to logout user on profile page if phone number(profile) is not updated on back pressed
+         */
+        dbMobile=user.getMobile();
+        /**
+         * End of code addition
+         */
         email.setText(user.getEmail());
         /**
          * Added by- Ashish on 08-0-2022
@@ -483,12 +497,56 @@ public class ProfileActivity extends BaseActivity implements ProfileIView {
 
     @Override
     public void onBackPressed () {
-        if (getFragmentManager().getBackStackEntryCount() == 0) {
-            this.finish();
-        } else {
-            getFragmentManager().popBackStack();
+        /**
+         * Added by- Ashish on 17-09-2022
+         * Issue No- 4CH-31
+         * Reason-  to logout user on profile page if phone number(profile) is not updated on back pressed
+         */
+        if(dbMobile==null || dbMobile.isEmpty() ){
+            ShowLogoutPopUp();
+        }
+        /**
+         * End of code addition
+         */
+        else {
+            /**
+             * End of code addition
+             */
+            if (getFragmentManager().getBackStackEntryCount() == 0) {
+                this.finish();
+            } else {
+                getFragmentManager().popBackStack();
+            }
         }
     }
+    /**
+     * Added by- Ashish on 17-09-2022
+     * Issue No- 4CH-31
+     * Reason-  to logout user on profile page if phone number(profile) is not updated on back pressed
+     */
+    public void ShowLogoutPopUp() {
+        AlertDialog.Builder alertDialogBuilder = new AlertDialog.Builder(ProfileActivity.this,R.style.AlertDialogCustom);
+        alertDialogBuilder
+                .setMessage(getString(R.string.are_sure_you_want_to_logout)).setCancelable(false)
+                .setPositiveButton(getString(R.string.yes), (dialog, id) -> profilePresenter.logout(SharedHelper.getKey(this, "user_id")))
+                .setNegativeButton(getString(R.string.no), (dialog, id) -> dialog.cancel());
+        AlertDialog alertDialog = alertDialogBuilder.create();
+        alertDialog.show();
+    }
 
+    @Override
+    public void onSuccessLogout(Object object) {
+        LogoutApp();
+    }
 
+    protected void LogoutApp() {
+        SharedHelper.clearSharedPreferences(this);
+        NotificationManager notificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+        notificationManager.cancelAll();
+        startActivity(new Intent(this, WelcomeActivityNew.class));
+        finishAffinity();
+    }
+    /**
+     * End of code addition
+     */
 }

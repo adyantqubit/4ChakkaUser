@@ -60,6 +60,7 @@
     <string name="i_forgot_my_password">I forgot my password</string>
     <string name="i_need_to_create_an_account">I need to create an account</string>
     <string name="invalid_email" translatable="false">Please enter valid Email Address.</string>
+    <string name="invalid_phone" translatable="false">Please enter valid Mobile Number.</string>
     <string name="invalid_password">Please enter password </string>
     <string name="invoice">Invoice</string>
     <string name="pay_now">Pay now</string>

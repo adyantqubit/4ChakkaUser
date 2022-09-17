@@ -34,7 +34,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
-                android:layout_marginTop="60dp"
+                android:layout_marginTop="30dp"
                 android:fontFamily="@font/clanpro_narrnews"
                 android:text="Login Via"
                 android:textColor="@color/colorPrimaryText"
@@ -95,27 +95,107 @@
 
             </com.google.android.material.textfield.TextInputLayout>
 
+<!--            /**-->
+<!--            * Added by- Ashish on 16-09-2022-->
+<!--            * Issue No- 4CH-E03-->
+<!--            * Reason- user should get OTP on mobile number-->
+<!--            */-->
+            <LinearLayout
+                android:id="@+id/ll_login_option"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginLeft="16dp"
+                android:layout_marginRight="16dp"
+                app:layout_constraintTop_toBottomOf="@+id/textInputLayout"
+                >
 
+                <RadioGroup
+                    android:id="@+id/login_options"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_horizontal"
+                    android:visibility="invisible"
+                    android:weightSum="2"
+                    >
+                    <RadioButton
+                        android:id="@+id/login_options_otp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="login using OTP"
+                        android:textSize="14dp"
+                        android:layout_weight="1"
+                        />
+                    <RadioButton
+                        android:id="@+id/login_options_password"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="login using password"
+                        android:checked="true"
+                        android:textSize="14dp"
+                        android:layout_weight="1"
+                       />
 
+                </RadioGroup>
+            </LinearLayout>
 
+            <LinearLayout
+                android:id="@+id/ll_resend_otp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginLeft="16dp"
+                android:layout_marginRight="16dp"
+                app:layout_constraintTop_toBottomOf="@+id/ll_login_option"
+                android:gravity="center_horizontal"
+                android:weightSum="2"
+                >
+
+                <TextView
+                    android:id="@+id/resend_otp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Resend OTP"
+                    android:textColor="@color/blue"
+                    android:textSize="14dp"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:layout_weight="1"
+                    android:visibility="invisible"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Resend OTP"
+                    android:textColor="@color/blue"
+                    android:textSize="14dp"
+                    android:textStyle="bold"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:visibility="invisible"
+                    />
+
+            </LinearLayout>
+<!--            /**-->
+<!--            * End of code addition-->
+<!--            */-->
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/textInputLayoutpass"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
                 android:layout_marginEnd="16dp"
                 android:textColor="@color/colorPrimaryText"
                 app:hintTextAppearance="@style/TextLabel"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="@+id/textView"
-                app:layout_constraintTop_toBottomOf="@+id/textInputLayout">
+                app:layout_constraintTop_toBottomOf="@+id/ll_resend_otp">
 
                 <EditText
                     android:id="@+id/pass"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/enter_your_password"
+
                     android:inputType="textPassword"
                     android:maxLength="15"
                     android:textColor="@color/colorPrimaryText"
@@ -130,7 +210,7 @@
         <LinearLayout
             android:id="@+id/linearLayout3"
             android:layout_width="406dp"
-            android:layout_height="240dp"
+            android:layout_height="200dp"
             android:layout_marginTop="10dp"
             android:gravity="center"
             android:orientation="vertical"

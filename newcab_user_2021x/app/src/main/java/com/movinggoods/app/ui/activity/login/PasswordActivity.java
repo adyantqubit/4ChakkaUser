@@ -9,6 +9,7 @@ import android.widget.EditText;
 import android.widget.Toast;
 
 import com.google.firebase.iid.FirebaseInstanceId;
+import com.google.gson.JsonObject;
 import com.movinggoods.app.BuildConfig;
 import com.movinggoods.app.R;
 import com.movinggoods.app.base.BaseActivity;
@@ -108,6 +109,11 @@ public class PasswordActivity extends BaseActivity implements LoginIView {
                 login();
                 break;
         }
+    }
+
+    @Override
+    public void onPhoneSuccess(JsonObject msg) {
+
     }
 
     @Override

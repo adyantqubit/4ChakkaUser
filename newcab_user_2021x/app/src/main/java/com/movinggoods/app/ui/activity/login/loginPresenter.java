@@ -41,4 +41,33 @@ public class loginPresenter<V extends LoginIView> extends BasePresenter<V>
                 .subscribe(object1 -> getMvpView().onSuccess(object1),
                         throwable -> getMvpView().onError(throwable)));
     }
+
+    /**
+     * Added by- Ashish on 16-09-2022
+     * Issue No- 4CH-E03
+     * Reason- user should get OTP on mobile number
+     */
+    @Override
+    public void checkPhoneExists(String email) {
+        getCompositeDisposable().add(APIClient.getAPIClient().checkPhoneExists(email)
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(JsonObject-> getMvpView().onPhoneSuccess(JsonObject),
+                        throwable -> getMvpView().onError(throwable)));
+    }
+
+    @Override
+    public void loginUsingOTPOnPhone(HashMap<String, Object> obj) {
+
+        getCompositeDisposable().add(APIClient.getAPIClient()
+                .loginUsingOTPOnPhone(obj)
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(token -> getMvpView().onSuccess(token),
+                        throwable -> getMvpView().onError(throwable,"login")
+                ));
+    }
+    /**
+     * End of code addition
+     */
 }

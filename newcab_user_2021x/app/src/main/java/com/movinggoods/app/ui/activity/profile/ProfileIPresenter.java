@@ -14,6 +14,7 @@ public interface ProfileIPresenter<V extends ProfileIView> extends MvpPresenter<
 
     void profile();
 
+    void logout(String id);
 
     void Editprofile();
 

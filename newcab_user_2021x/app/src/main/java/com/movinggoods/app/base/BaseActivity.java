@@ -461,9 +461,9 @@ public abstract class BaseActivity extends AppCompatActivity
     private String getErrorMessage(JSONObject jsonObject, String error) {
         try {
             //Toast.makeText(BaseActivity.this, "" +jsonObject.getString("error"), Toast.LENGTH_SHORT).show();
-            if (jsonObject.has("message")) error = jsonObject.getString("message");
+            if (jsonObject.has("email")) error = jsonObject.optString("email");
+            else if (jsonObject.has("message")) error = jsonObject.getString("message");
             else if (jsonObject.has("error")) error = jsonObject.getString("error");
-            else if (jsonObject.has("email")) error = jsonObject.optString("email");
             else return error;
         } catch (Exception e) {
             e.printStackTrace();

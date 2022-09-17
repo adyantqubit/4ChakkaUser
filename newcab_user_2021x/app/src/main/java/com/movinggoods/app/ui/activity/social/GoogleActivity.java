@@ -39,13 +39,12 @@ import es.dmoral.toasty.Toasty;
 
 public class GoogleActivity extends BaseActivity implements SocialIView, GoogleApiClient.OnConnectionFailedListener  {
 
-
     private GoogleApiClient googleApiClient;
     private GoogleSignInOptions gso;
     private SocialPresenter<GoogleActivity> presenter = new SocialPresenter<>();
     private CallbackManager callbackManager;
     private HashMap<String, Object> map = new HashMap<>();
-
+    private String mobile=null;
     @Override
     protected int getLayoutId() {
         return R.layout.activity_google;
@@ -69,6 +68,9 @@ public class GoogleActivity extends BaseActivity implements SocialIView, GoogleA
         presenter.attachView(this);
         callbackManager = CallbackManager.Factory.create();
 
+        mobile=getIntent().getStringExtra("mobile");
+
+        //The key argument here must match that used in the other activity
         map.put("device_token", SharedHelper.getKey(this, "device_token"));
         map.put("device_id", SharedHelper.getKey(this, "device_id"));
         map.put("device_type", BuildConfig.DEVICE_TYPE);
@@ -82,8 +84,6 @@ public class GoogleActivity extends BaseActivity implements SocialIView, GoogleA
                 .addApi(Auth.GOOGLE_SIGN_IN_API,gso)
                 .build();
     }
-
-
 
     @Override
     protected void onStart() {
@@ -109,12 +109,11 @@ public class GoogleActivity extends BaseActivity implements SocialIView, GoogleA
             //added by ashish
             String mobileNo=account.toString();
             String accountDetails=account.getAccount().toString();
+
             //end of addition
             String  userId=account.getId();
             String  code=account.getServerAuthCode();
             String Account= String.valueOf(account.getAccount());
-
-
 
             String[] arr=userName.split(" ");
             /**
@@ -142,7 +141,9 @@ public class GoogleActivity extends BaseActivity implements SocialIView, GoogleA
             Log.d("First name",fname);
             Log.d("last name",lname);
 
-
+            if(mobile!=null){
+                map.put("mobile",mobile);
+            }
             map.put("email", userEmail);
             map.put("first_name", fname);
             map.put("last_name", lname);
@@ -163,13 +164,10 @@ public class GoogleActivity extends BaseActivity implements SocialIView, GoogleA
         finish();
     }
 
-
     @Override
     public void onConnectionFailed(@NonNull ConnectionResult connectionResult) {
 
     }
-
-
 
     @Override
     public void onSuccess(Token token) {
@@ -185,10 +183,7 @@ public class GoogleActivity extends BaseActivity implements SocialIView, GoogleA
         SharedHelper.putKey(this, "logged_in", true);
         finishAffinity();
 
-
-
         startActivity(new Intent(this, MainActivity.class));
-
 
         Auth.GoogleSignInApi.signOut(googleApiClient).setResultCallback(
                 new ResultCallback<Status>() {
@@ -223,8 +218,6 @@ public class GoogleActivity extends BaseActivity implements SocialIView, GoogleA
         //startActivity(new Intent(GoogleActivity.this,EmailActivity.class));
         finish();
 
-
     }
-
 
 }

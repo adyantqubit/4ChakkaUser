@@ -1,6 +1,7 @@
 package com.movinggoods.app.data.network;
 
 import com.akexorcist.googledirection.model.Direction;
+import com.google.gson.JsonObject;
 import com.movinggoods.app.data.network.model.AddWallet;
 import com.movinggoods.app.data.network.model.AddressResponse;
 import com.movinggoods.app.data.network.model.BrainTreeResponse;
@@ -297,6 +298,7 @@ public interface ApiInterface {
     @FormUrlEncoded
     @POST("api/user/payu/response")
     Observable<CheckSumData> payuMoneyChecksum();
+
 	/**
 	*Added By Ashish
 	*/
@@ -304,15 +306,26 @@ public interface ApiInterface {
     Observable<List<Datum>> ongoingRides();
 
     Completable verifyReferralCode(String referral_code);
+    /**
+     *Added By Ashish
+     */
+    @FormUrlEncoded
+    @POST("api/user/checkPhoneExists")
+    Observable<JsonObject> checkPhoneExists(@Field("email") String email);
+
+    @FormUrlEncoded
+    @POST("api/user/checkPhoneExists")
+    Observable<JsonObject> checkPhoneExistsBeforeForgotPassword(@Field("email") String email);
+    /**
+     *Added By Ashish
+     */
+    @FormUrlEncoded
+    @POST("api/user/oauth/token/otp/phone")
+    Observable<Token> loginUsingOTPOnPhone(@FieldMap HashMap<String, Object> params);
 
 //    @FormUrlEncoded
 //    @POST("api/user/payment")
 //    Observable<PaytmObject> payTmChecksum(@Field("request_id")String request_id,@Field("payment_mode")String payment_mode);
-
-
-
-
-
 
 }
 

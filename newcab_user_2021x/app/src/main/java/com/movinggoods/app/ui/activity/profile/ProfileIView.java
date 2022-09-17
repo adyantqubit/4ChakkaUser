@@ -14,4 +14,6 @@ public interface ProfileIView extends MvpView {
     void onSuccessPhoneNumber(Object object);
 
     void onVerifyPhoneNumberError(Throwable e);
+
+    void onSuccessLogout(Object object);
 }
