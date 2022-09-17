@@ -317,6 +317,19 @@ public class EmailActivity extends BaseActivity implements LoginIView, GoogleApi
              * End of comment
              */
 
+            /**
+             * Added by Manisha Date-15/09/2022
+             * Reason - To set password validation of min length 5
+             */
+            if (pass.getText().toString().length() < 5) {
+              pass.setError(getString(R.string.invalid_password_length));
+              pass.requestFocus();
+                return ;
+            }
+            /**
+             * End of added code
+             */
+
             if (SharedHelper.getKey(this, "device_token").isEmpty()) {
                 FirebaseInstanceId.getInstance().getInstanceId().addOnCompleteListener(task -> {
                     if (task.isSuccessful()) {

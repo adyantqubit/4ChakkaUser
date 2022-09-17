@@ -190,7 +190,13 @@
     <string name="invalid_confirm_password">Please enter confirm password</string>
     <string name="password_should_be_same">Confirm Password should be same</string>
     <string name="invalid_password_structure">Password must be a combination of alphanumeric, capital, small letters with some special symbol(@#$%^+=).</string>
-    <string name="invalid_password_length">Passwords length must be 8 to 12 characters long</string>
+
+    <!--    Commented by Manisha Date-15/09/2022-->
+    <!--    <string name="invalid_password_length">Passwords length must be 8 to 12 characters long</string>-->
+    <!--    Added by Manisha Date-15/09/2022
+            Issue - 4ch-46
+            Reason - Need to remove password validation Password length between 5-15-->
+    <string name="invalid_password_length">Passwords length must be 5 to 15 characters long</string>
 
     <!--Added by-Manisha on 03-08-2022    -->
     <string name="invalid_firm_name">Please enter Firm name</string>
