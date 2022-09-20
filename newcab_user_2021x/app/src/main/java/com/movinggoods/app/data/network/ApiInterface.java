@@ -93,11 +93,11 @@ public interface ApiInterface {
 
     @FormUrlEncoded
     @POST("api/user/forgot/password")
-    Observable<ForgotResponse> forgotPassword(@Field("email") String email);
+    Observable<ForgotResponse> forgotPassword(@Field("mobile") String email);
 
     @FormUrlEncoded
-    @POST("api/user/forgot/password/mobile")
-    Observable<ForgotResponse1> forgotPassword1(@Field("mobile") String mobile);
+    @POST("api/user/forgot/password/email")
+    Observable<ForgotResponse1> forgotPassword1(@Field("email") String mobile);
 
 
     @FormUrlEncoded
