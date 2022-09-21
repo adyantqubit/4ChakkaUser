@@ -117,11 +117,24 @@
             </LinearLayout>
 
         </LinearLayout>
+<!--        Commented and modified by Ashish on 21-09-2022-->
+<!--        Issue No- 4ch-63-->
+<!--        Reason- To hide gender-->
+<!--    <LinearLayout-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_marginTop="14dp"-->
+<!--        android:orientation="vertical"-->
+<!--       -->
+<!--        >-->
+<!--        End of comment-->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:visibility="gone"
+            >
 
             <TextView
                 android:layout_width="match_parent"

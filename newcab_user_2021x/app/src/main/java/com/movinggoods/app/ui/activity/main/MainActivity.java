@@ -813,11 +813,21 @@ public class MainActivity extends BaseActivity implements
 
     @Override
     protected void onDestroy() {
-        super.onDestroy();
+        /**
+         * Commented and modified by Ashish on 21-09-2022
+         * Reason- it destroys view before un registering other objects.
+          */
+//        super.onDestroy();
+//        //mapFragment.onDestroy();
+//        mainPresenter.onDetach();
+//        unregisterReceiver(myReceiver);
+//        if (runnable != null) handler.removeCallbacks(runnable);
+
         //mapFragment.onDestroy();
         mainPresenter.onDetach();
         unregisterReceiver(myReceiver);
         if (runnable != null) handler.removeCallbacks(runnable);
+        super.onDestroy();
     }
 
     @Override

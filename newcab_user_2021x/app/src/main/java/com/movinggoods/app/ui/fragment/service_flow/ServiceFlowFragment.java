@@ -246,6 +246,7 @@ public class ServiceFlowFragment extends BaseFragment
         switch (datum.getStatus()) {
             case STARTED:
                 status.setText(R.string.driver_accepted_your_request);
+                providerEta.setVisibility(View.VISIBLE);
                 break;
             case ARRIVED:
                 status.setText(R.string.driver_has_arrived_your_location);
@@ -264,6 +265,7 @@ public class ServiceFlowFragment extends BaseFragment
                 sharedRide.setEnabled(false);
                 break;
             default:
+                providerEta.setVisibility(View.GONE);
                 break;
         }
 
@@ -273,7 +275,15 @@ public class ServiceFlowFragment extends BaseFragment
         if (STARTED.equalsIgnoreCase(datum.getStatus())) {
             LatLng source = new LatLng(datum.getProvider().getLatitude(), datum.getProvider().getLongitude());
             LatLng destination = new LatLng(datum.getSLatitude(), datum.getSLongitude());
-
+            /**
+             * Added by- Ashish on 21-09-2022
+             * Issue No - 4CH-11
+             * Reason - Proper ETA is not being displayed
+             */
+            providerEta.setVisibility(View.VISIBLE);
+            /**
+             * End of code addition
+             */
             if(System.currentTimeMillis() >delayTime) {
                 delayTime=System.currentTimeMillis() + (60*2000);
                 ((MainActivity) Objects.requireNonNull(getActivity())).drawRoute(source, destination);
@@ -282,7 +292,15 @@ public class ServiceFlowFragment extends BaseFragment
         } else {
             LatLng origin = new LatLng(datum.getSLatitude(), datum.getSLongitude());
             LatLng destination = new LatLng(datum.getDLatitude(), datum.getDLongitude());
-
+            /**
+             * Added by- Ashish on 21-09-2022
+             * Issue No - 4CH-11
+             * Reason - Proper ETA is not being displayed
+             */
+            providerEta.setVisibility(View.GONE);
+            /**
+             * End of code addition
+             */
             if(System.currentTimeMillis() >delayTime) {
                 delayTime=System.currentTimeMillis() + (60*2000);
                 ((MainActivity) Objects.requireNonNull(getActivity())).drawRoute(origin, destination);
@@ -453,11 +471,25 @@ boolean popupshowed=false;
 
                                         providerEta.setText(String.format("ETA : %s", arrivalTime));
                                         String currentETAtime=providerEta.getText().toString();
-                                        if(arrivalTime.equals("1 min") || arrivalTime.equals("0 min")){
+                                        /**
+                                         * Commented and modified by- Ashish on 21-09-2022
+                                         * Issue No - 4CH-11
+                                         * Reason - Proper ETA is not being displayed
+                                         */
+//                                        if(arrivalTime.equals("1 min") || arrivalTime.equals("0 min")  ){
+//                                            providerEta.setVisibility(View.GONE);
+//                                        }else{
+//                                                providerEta.setVisibility(View.VISIBLE);
+//                                        }
+                                        if(arrivalTime.equals("1 min") || arrivalTime.equals("0 min") || !DATUM.getStatus().equalsIgnoreCase("started") ){
                                             providerEta.setVisibility(View.GONE);
                                         }else{
-                                            providerEta.setVisibility(View.VISIBLE);
+                                            if(DATUM.getStatus().equalsIgnoreCase("started"))
+                                                providerEta.setVisibility(View.VISIBLE);
                                         }
+                                        /**
+                                         * End of code modification
+                                         */
                                         System.out.println("RRR src ETA = " + String.format("ETA : %s", arrivalTime));
                                     }
                                 }

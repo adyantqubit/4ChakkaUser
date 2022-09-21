@@ -61,7 +61,7 @@
                 android:singleLine="true"
                 android:text="0 min"
                 android:textColor="@color/colorPrimaryText"
-                android:visibility="visible" />
+                android:visibility="gone" />
 
         </RelativeLayout>
 
@@ -103,18 +103,20 @@
         android:layout_height="wrap_content"
 
 
-        android:gravity="end"
-        android:fontFamily="@font/clanpro_medium"
         android:background="@drawable/border_bottom"
+        android:fontFamily="@font/clanpro_medium"
+        android:gravity="end"
         android:maxLines="1"
-        android:textColor="@color/quantum_black_100"
         android:padding="8dp"
-        tools:text="1 min"
-
         android:singleLine="true"
+        android:textColor="@color/quantum_black_100"
+
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="0 min"
+        android:visibility="gone"
+        />
 </androidx.constraintlayout.widget.ConstraintLayout>
 
         <LinearLayout

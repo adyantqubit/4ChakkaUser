@@ -286,10 +286,13 @@ public class LocationPickActivity extends BaseActivity
         mapFragment.getMapAsync(this);
 
         mBottomSheetBehavior = BottomSheetBehavior.from(locationBsLayout);
+        mBottomSheetBehavior.setDraggable(false);
         mBottomSheetBehavior.setBottomSheetCallback(new BottomSheetBehavior.BottomSheetCallback() {
             @Override
             public void onStateChanged(@NonNull View bottomSheet, int newState) {
-
+                if (newState == BottomSheetBehavior.STATE_DRAGGING) {
+                    mBottomSheetBehavior.setState(BottomSheetBehavior.STATE_EXPANDED);
+                }
             }
 
             @Override
@@ -833,12 +836,12 @@ public class LocationPickActivity extends BaseActivity
 
     @Override
     public void onBackPressed() {
-        if (mBottomSheetBehavior.getState() == BottomSheetBehavior.STATE_EXPANDED)
-            mBottomSheetBehavior.setState(BottomSheetBehavior.STATE_COLLAPSED);
-        else{
+//        if (mBottomSheetBehavior.getState() == BottomSheetBehavior.STATE_EXPANDED)
+//            mBottomSheetBehavior.setState(BottomSheetBehavior.STATE_COLLAPSED);
+//        else{
             isOpened=false;
             super.onBackPressed();
-        }
+        //}
     }
 
     @Override
