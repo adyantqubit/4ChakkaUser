@@ -280,13 +280,22 @@ public class LocationPickActivity extends BaseActivity
         // Configura o google places
         Places.initialize(getApplicationContext(), BuildConfig.google_map_keys);
         mPlacesClient = Places.createClient(LocationPickActivity.this);
-
+        /**
+         *   Added by Ashish on 22-09-2022
+         *     Issue no-4ch-E10
+         *    Reason to hide google map when typing in location searchbox
+         */
+        locationBsLayout.setVisibility(View.GONE);
+        /**
+         * end of code addition
+         */
         mFusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(this);
         MapFragment mapFragment = (MapFragment) getFragmentManager().findFragmentById(R.id.map);
         mapFragment.getMapAsync(this);
 
         mBottomSheetBehavior = BottomSheetBehavior.from(locationBsLayout);
         mBottomSheetBehavior.setDraggable(false);
+        mBottomSheetBehavior.setState(BottomSheetBehavior.STATE_EXPANDED);
         mBottomSheetBehavior.setBottomSheetCallback(new BottomSheetBehavior.BottomSheetCallback() {
             @Override
             public void onStateChanged(@NonNull View bottomSheet, int newState) {
@@ -337,11 +346,37 @@ public class LocationPickActivity extends BaseActivity
         destination.addTextChangedListener(filterTextWatcher);
 
         source.setOnFocusChangeListener((view, hasFocus) -> {
-            if (hasFocus) selectedEditText = source;
+            if (hasFocus) {
+                selectedEditText = source;
+                /**
+                 *   Added by Ashish on 22-09-2022
+                 *     Issue no-4ch-E10
+                 *    Reason to hide google map when typing in location searchbox
+                 */
+                destination.setCursorVisible(false);
+                source.setCursorVisible(true);
+                locationBsLayout.setVisibility(View.VISIBLE);
+                /**
+                 * end of code addition
+                 */
+            }
         });
 
         destination.setOnFocusChangeListener((view, hasFocus) -> {
-            if (hasFocus) selectedEditText = destination;
+            if (hasFocus){
+                selectedEditText = destination;
+                /**
+                 *   Added by Ashish on 22-09-2022
+                 *     Issue no-4ch-E10
+                 *    Reason to hide google map when typing in location searchbox
+                 */
+                destination.setCursorVisible(true);
+                source.setCursorVisible(false);
+                locationBsLayout.setVisibility(View.VISIBLE);
+                /**
+                 * end of code addition
+                 */
+            }
         });
 
         destination.setOnEditorActionListener((v, actionId, event) -> {
@@ -389,7 +424,17 @@ public class LocationPickActivity extends BaseActivity
                     fetchPlace(item.placeId.toString(), response -> {
                         isLocationRvClick = true;
                         isSettingLocationClick = true;
+                        /**
+                         *   Added by Ashish on 22-09-2022
+                         *     Issue no-4ch-E10
+                         *    Reason to hide google map when typing in location searchbox
+                         */
+                        locationBsLayout.setVisibility(View.GONE);
+                        /**
+                         * end of code addition
+                         */
                         setLocationText(response.getPlace().getAddress(), response.getPlace().getLatLng(), isLocationRvClick, isSettingLocationClick);
+
                     });
                 })
         );
@@ -402,13 +447,17 @@ public class LocationPickActivity extends BaseActivity
             if (!TextUtils.isEmpty(actionName) && actionName.equalsIgnoreCase(SELECT_SOURCE)) {
                 destination.setCursorVisible(false);
                 source.setCursorVisible(true);
+
                 source.requestFocus();
+
                 selectedEditText = source;
                 setLocationText(null, null, isLocationRvClick, isSettingLocationClick);
             } else if (!TextUtils.isEmpty(actionName) && actionName.equalsIgnoreCase(Constants.LocationActions.SELECT_DESTINATION)) {
                 source.setCursorVisible(false);
                 destination.setCursorVisible(true);
+
                 destination.requestFocus();
+
                 selectedEditText = destination;
                 setLocationText(null, null, isLocationRvClick, isSettingLocationClick);
             } else if (!TextUtils.isEmpty(actionName) && actionName.equals(Constants.LocationActions.CHANGE_DESTINATION)) {
@@ -444,15 +493,11 @@ public class LocationPickActivity extends BaseActivity
 
             if(getIntent().getStringExtra("type").equals("src"))
             {
+
                 source.requestFocus( );
-
-
-
 
             }
             else {
-
-
 
                destination.requestFocus();
 
@@ -642,8 +687,26 @@ public class LocationPickActivity extends BaseActivity
                 break;
             //End of code addition
             case R.id.source:
+                /**
+                 *   Added by Ashish on 22-09-2022
+                 *     Issue no-4ch-E10
+                 *    Reason to hide google map when typing in location searchbox
+                 */
+                locationBsLayout.setVisibility(View.VISIBLE);
+                /**
+                 * End of code addition
+                 */
                 break;
             case R.id.destination:
+                /**
+                 *   Added by Ashish on 22-09-2022
+                 *     Issue no-4ch-E10
+                 *    Reason to hide google map when typing in location searchbox
+                 */
+                locationBsLayout.setVisibility(View.VISIBLE);
+                /**
+                 * End of code addition
+                 */
                 break;
             case R.id.reset_source:
                 selectedEditText = source;
@@ -676,15 +739,35 @@ public class LocationPickActivity extends BaseActivity
     @Override
     public void onCameraIdle() {
         try {
-            CameraPosition cameraPosition = mGoogleMap.getCameraPosition();
-            if (isEnableIdle) {
-                String address = getAddress(cameraPosition.target);
-                System.out.println("onCameraIdle " + address);
-                hideKeyboard();
-                isEnableIdle = false;
-                setLocationText(address, cameraPosition.target, isLocationRvClick, isSettingLocationClick);
-            }else
-            isEnableIdle = true;
+                /**
+                 *   Commented and modified by Ashish on 22-09-2022
+                 *     Issue no-4ch-E10
+                 *    Reason to hide google map when typing in location searchbox
+                 */
+                //                CameraPosition cameraPosition = mGoogleMap.getCameraPosition();
+                //                if (isEnableIdle) {
+                //                    String address = getAddress(cameraPosition.target);
+                //                    System.out.println("onCameraIdle " + address);
+                //                    hideKeyboard();
+                //                    isEnableIdle = false;
+                //                    setLocationText(address, cameraPosition.target, isLocationRvClick, isSettingLocationClick);
+                //                } else
+                //                    isEnableIdle = true;
+
+            if(locationBsLayout.getVisibility()==View.GONE) {
+                CameraPosition cameraPosition = mGoogleMap.getCameraPosition();
+                if (isEnableIdle) {
+                    String address = getAddress(cameraPosition.target);
+                    System.out.println("onCameraIdle " + address);
+                    hideKeyboard();
+                    isEnableIdle = false;
+                    setLocationText(address, cameraPosition.target, isLocationRvClick, isSettingLocationClick);
+                } else
+                    isEnableIdle = true;
+            }
+            /**
+             * End of code modification
+             */
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -939,7 +1022,13 @@ public class LocationPickActivity extends BaseActivity
 
                     String name=destination.getText().toString();
                     if (TextUtils.isEmpty(name)) {
-                       destination.requestFocus();
+                        /**
+                         *
+                         */
+                       //destination.requestFocus();
+                        /**
+                         *
+                         */
                        Toasty.error(this,"Please select location",Toast.LENGTH_SHORT).show();
                         return;
                     }

@@ -265,7 +265,6 @@ public class ServiceFlowFragment extends BaseFragment
                 sharedRide.setEnabled(false);
                 break;
             default:
-                providerEta.setVisibility(View.GONE);
                 break;
         }
 
