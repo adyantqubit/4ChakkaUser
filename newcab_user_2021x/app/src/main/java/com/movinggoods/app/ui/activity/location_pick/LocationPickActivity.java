@@ -447,17 +447,13 @@ public class LocationPickActivity extends BaseActivity
             if (!TextUtils.isEmpty(actionName) && actionName.equalsIgnoreCase(SELECT_SOURCE)) {
                 destination.setCursorVisible(false);
                 source.setCursorVisible(true);
-
                 source.requestFocus();
-
                 selectedEditText = source;
                 setLocationText(null, null, isLocationRvClick, isSettingLocationClick);
             } else if (!TextUtils.isEmpty(actionName) && actionName.equalsIgnoreCase(Constants.LocationActions.SELECT_DESTINATION)) {
                 source.setCursorVisible(false);
                 destination.setCursorVisible(true);
-
                 destination.requestFocus();
-
                 selectedEditText = destination;
                 setLocationText(null, null, isLocationRvClick, isSettingLocationClick);
             } else if (!TextUtils.isEmpty(actionName) && actionName.equals(Constants.LocationActions.CHANGE_DESTINATION)) {

@@ -453,11 +453,29 @@ public class InvoiceFragment extends BaseFragment implements InvoiceIView {
                  */
             });
         } else if (datum.getPaid() == 0 && !payingMode.equalsIgnoreCase("CASH")) {
-            done.setVisibility(View.GONE);
-            payNow.setVisibility(View.VISIBLE);
-            llTipContainer.setVisibility(View.VISIBLE);
+            /**
+             * Commented by Manisha Date-22/09/2022
+             */
+//            done.setVisibility(View.GONE);
+//            payNow.setVisibility(View.VISIBLE);
+//            llTipContainer.setVisibility(View.VISIBLE);
+            /**
+             * End of comment
+             */
 
-        } else if (datum.getPaid() == 1 && payingMode.equalsIgnoreCase("CASH")) {
+            /**
+             * Added by Manisha Date-22/09/2022
+             * Issue - 4ch-82
+             * Reason-Currently there is no need of Tip section and it's not working properly
+             */
+            done.setText("Done");
+            done.setVisibility(View.VISIBLE);
+            payNow.setVisibility(View.GONE);
+            llTipContainer.setVisibility(View.GONE);
+            /**
+             * End of added code
+             */
+        }else if (datum.getPaid() == 1 && payingMode.equalsIgnoreCase("CASH")) {
             done.setText("Done");
             done.setVisibility(View.VISIBLE);
             payNow.setVisibility(View.GONE);
