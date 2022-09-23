@@ -719,8 +719,8 @@ public class EmailActivity extends BaseActivity implements LoginIView, GoogleApi
 //                    }
 //                }
 
-
-                if(phoneAuthverificationId==null || phoneAuthverificationId.trim().equalsIgnoreCase("") || phoneAuthverificationId.trim().isEmpty()){
+//                if(phoneAuthverificationId==null || phoneAuthverificationId.trim().equalsIgnoreCase("") || phoneAuthverificationId.trim().isEmpty()){
+                if(phoneAuthverificationId==null){
                     showLoading();
                     //if verification id is not initialized then use firebase to initialize verification id and generate otp
                     sendVerificationCode("+91" + Email0);
@@ -739,7 +739,7 @@ public class EmailActivity extends BaseActivity implements LoginIView, GoogleApi
                 }
             }
             else {
-                loginOptions.check(R.id.login_options_password);
+                loginOptions.check(R.id.login_options_otp);
                 final AlertDialog dialog = new AlertDialog.Builder(EmailActivity.this)
                         .setTitle("Register Now?")
                         .setMessage("Your mobile number is not registered. Do you want to register now?")
