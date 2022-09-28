@@ -187,6 +187,17 @@ public class EmailActivity extends BaseActivity implements LoginIView, GoogleApi
              /**
               * End of code addition
               */
+             /**
+              * Added by Manisha date-25/09/2022
+              * Issue - CHAKKA-89
+              * Remove error message when we click on other options or textfields
+              */
+             if(pass.getError()!=null && !pass.getError().toString().isEmpty()){
+                 pass.setError(null);
+             }
+             /**
+              * End of added code
+              */
              ((TextInputLayout)findViewById(R.id.textInputLayout)).setHint("Email");
              ((EditText)findViewById(R.id.email)).setText("");
              ((ImageView)findViewById(R.id.imageView)).setBackgroundResource(R.drawable.button_round_white);
@@ -213,6 +224,20 @@ public class EmailActivity extends BaseActivity implements LoginIView, GoogleApi
              /**
               * End of code addition
               */
+
+             /**
+              * Added by Manisha date-25/09/2022
+              * Issue - CHAKKA-89
+              * Remove error message when we click on other options or textfields
+              */
+             if(pass.getError()!=null && !pass.getError().toString().isEmpty()){
+                 pass.setError(null);
+                 //loginOptions.check(R.id.login_options_otp);
+             }
+             /**
+              * End of added code
+              */
+
              ((TextInputLayout)findViewById(R.id.textInputLayout)).setHint("Phone number");
              ((EditText)findViewById(R.id.email)).setText("");
              ((ImageView)findViewById(R.id.imageView)).setBackgroundResource(R.drawable.button_round_accent);
@@ -235,8 +260,27 @@ public class EmailActivity extends BaseActivity implements LoginIView, GoogleApi
         }else{
             pass.setHint("Enter OTP");
         }
+        /**
+         * Added by Manisha date-25/09/2022
+         * Issue - CHAKKA-89
+         * Remove error message when we click on other options or textfields
+         */
+//        EditText txtEdit = (EditText) findViewById(R.id.edittxt);
 
-         loginOptions.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
+        pass.setOnFocusChangeListener(new View.OnFocusChangeListener() {
+            @Override
+            public void onFocusChange(View v, boolean hasFocus) {
+                if (!hasFocus) {
+                    pass.setError(null);
+                    // code to execute when EditText loses focus
+                }
+            }
+        });
+        /**
+         * End of added code
+         */
+
+        loginOptions.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
              @Override
              public void onCheckedChanged(RadioGroup group, int checkedId) {
                  pass.getText().clear();
@@ -246,6 +290,18 @@ public class EmailActivity extends BaseActivity implements LoginIView, GoogleApi
                  }else{
                      pass.setHint("Enter OTP");
                  }
+
+                 /**
+                  * Added by Manisha date-25/09/2022
+                  * Issue - CHAKKA-89
+                  * Remove error message when we click on other options or textfields
+                  */
+                 if(pass.getError()!=null && !pass.getError().toString().isEmpty()){
+                     pass.setError(null);
+                 }
+                 /**
+                  * End of added code
+                  */
              }
          });
         /**

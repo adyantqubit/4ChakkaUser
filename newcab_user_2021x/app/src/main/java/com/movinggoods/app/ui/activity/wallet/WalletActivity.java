@@ -42,6 +42,7 @@ import java.util.List;
 import butterknife.BindView;
 import butterknife.ButterKnife;
 import butterknife.OnClick;
+import es.dmoral.toasty.Toasty;
 
 import static com.movinggoods.app.MvpApplication.isBraintree;
 import static com.movinggoods.app.MvpApplication.isCard;
@@ -120,7 +121,21 @@ public class WalletActivity extends BaseActivity implements WalletIView {
         /**
          * End of comment
          */
-        walletBalance.setText(SharedHelper.getKey(this, "currency") + " " +(d));
+
+        //Added by Manisha Date-26/09/2022
+        //walletBalance.setText(SharedHelper.getKey(this, "currency") + " " +(d));
+        //end of comment
+
+        /**
+         * Added by Manisha Date-26/09/2022
+         * Reason - show loading page untill wallet amount updated
+         */
+        showLoading();
+        /**
+         * End of added code
+         */
+
+
         presenter.wallet();
 
         Log.d("useeijfvnnbvje","::::::::"+i);
@@ -150,7 +165,7 @@ public class WalletActivity extends BaseActivity implements WalletIView {
                 break;
             case R.id.add_amount:
                 if (!amount.getText().toString().trim().matches(regexNumber)) {
-                    Toast.makeText(baseActivity(), getString(R.string.invalid_amount), Toast.LENGTH_SHORT).show();
+                    Toasty.info(baseActivity(), getString(R.string.invalid_amount), Toast.LENGTH_SHORT).show();
                     return;
                 }
                 if(BaseActivity.online){
@@ -184,7 +199,15 @@ public class WalletActivity extends BaseActivity implements WalletIView {
 
     public void onPaymentError(int code, String response) {
         try {
-            Toast.makeText(this, "Payment failed: " + code + " " + response, Toast.LENGTH_SHORT).show();
+            //Commented by Manisha Date-23/09/2022
+            //Toast.makeText(this, "Payment failed: " + code + " " + response, Toast.LENGTH_SHORT).show();
+
+            /**
+             * Added by Manisha Date-23/09/2022
+             * Issue - CHAKKA-87
+             * Reason - when user cancel the payment then a message should be displayed 'payment cancelled'
+             */
+            Toast.makeText(this, " " + response, Toast.LENGTH_SHORT).show();
         } catch (Exception e) {
             Log.e(TAG, "Exception in onPaymentError", e);
         }
@@ -315,6 +338,15 @@ public class WalletActivity extends BaseActivity implements WalletIView {
             e1.printStackTrace();
         }
 
+        /**
+         * Added by Manisha Date-26/09/2022
+         * Issue - 73
+         * Reason - wallet amount is not updated frequently .need go back and click on wallet again then its updated.
+         */
+        walletBalance.setText(SharedHelper.getKey(this, "currency") +" "+String.valueOf(response.getWalletBalance()));
+        /**
+         * End of added code
+         */
         if (response.getWallets() != null && response.getWallets().size() > 0) {
             llWalletHistory.setVisibility(View.VISIBLE);
             tvWalletPlaceholder.setVisibility(View.GONE);
@@ -431,6 +463,9 @@ public class WalletActivity extends BaseActivity implements WalletIView {
         }
     }
 
-
-
+    @Override
+    public void onBackPressed() {
+        finish();
+        super.onBackPressed();
+    }
 }
