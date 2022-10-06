@@ -38,4 +38,14 @@ public class BookRidePresenter<V extends BookRideIView> extends BasePresenter<V>
                 .subscribeOn(Schedulers.io())
                 .subscribe(getMvpView()::onSuccess, getMvpView()::onError));
     }
+
+    @Override
+    public void getUserInfo() {
+        getCompositeDisposable().add(APIClient
+                .getAPIClient()
+                .profile()
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(getMvpView()::onSuccess, getMvpView()::onError));
+    }
 }

@@ -6,10 +6,13 @@ import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.CountDownTimer;
 import android.os.Handler;
 import androidx.annotation.NonNull;
+
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import androidx.core.app.ActivityCompat;
 import android.view.View;
@@ -96,6 +99,9 @@ public class ServiceFlowFragment extends BaseFragment
     @BindView(R.id.peak_note)
     TextView peek_note;
 
+    @BindView(R.id.nav_down)
+    ImageView nav_down;
+
     private Runnable runnable;
     private Handler handler;
     private int delay = 2 * 60 * 1000;
@@ -106,6 +112,9 @@ public class ServiceFlowFragment extends BaseFragment
     private ServiceFlowPresenter<ServiceFlowFragment> presenter = new ServiceFlowPresenter<>();
     private CancelRequestInterface callback;
     long delayTime=System.currentTimeMillis();
+
+    public BottomSheetBehavior bsBehavior;
+
     public ServiceFlowFragment() {
     }
 
@@ -121,6 +130,29 @@ public class ServiceFlowFragment extends BaseFragment
         callback = this;
         presenter.attachView(this);
        //presenter.checkStatus();
+        if(bsBehavior.getState()==BottomSheetBehavior.STATE_COLLAPSED) {
+                nav_down.setImageResource(R.drawable.ic_bottomsheet_nav_up);
+        }else {
+            nav_down.setImageResource(R.drawable.ic_bottomsheet_nav_down);
+        }
+
+        nav_down.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if(bsBehavior!=null) {
+                    if(bsBehavior.getState()==BottomSheetBehavior.STATE_EXPANDED) {
+                        bsBehavior.setState(BottomSheetBehavior.STATE_COLLAPSED);
+                        nav_down.setImageResource(R.drawable.ic_bottomsheet_nav_up);
+                    }
+                    else {
+                        bsBehavior.setState(BottomSheetBehavior.STATE_EXPANDED);
+                        nav_down.setImageResource(R.drawable.ic_bottomsheet_nav_down);
+                    }
+                }
+            }
+        });
+
+
        mcoundowntimer= new CountDownTimer(1000000, 1000) {
             @Override
             public void onTick(long l) {

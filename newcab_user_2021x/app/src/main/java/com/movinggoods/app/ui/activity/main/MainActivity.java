@@ -34,6 +34,7 @@ import android.view.LayoutInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.animation.LinearInterpolator;
+import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -722,13 +723,17 @@ public class MainActivity extends BaseActivity implements
                     FirebaseMessaging.getInstance().subscribeToTopic(String.valueOf(DATUM.getId()));
 
                 changeDestination.setEnabled(false);
-                changeFragment(new ServiceFlowFragment());
+                ServiceFlowFragment f=new ServiceFlowFragment();
+                f.bsBehavior=bsBehavior;
+                changeFragment(f);
                 break;
             case ARRIVED:
                 menu.setVisibility(View.VISIBLE);
                 pickLocationLayout.setVisibility(View.GONE);
                 changeDestination.setEnabled(false);
-                changeFragment(new ServiceFlowFragment());
+                ServiceFlowFragment f1=new ServiceFlowFragment();
+                f1.bsBehavior=bsBehavior;
+                changeFragment(f1);
                 break;
             case PICKED_UP:
                 menu.setVisibility(View.VISIBLE);
@@ -740,6 +745,7 @@ public class MainActivity extends BaseActivity implements
                 changeDestination.setText(DATUM.getDAddress());
 
                 ServiceFlowFragment flow =  new ServiceFlowFragment();
+                flow.bsBehavior=bsBehavior;
                 Bundle bn = new Bundle();
                 bn.putString("show","yes");
                 flow.setArguments(bn);
@@ -798,6 +804,7 @@ public class MainActivity extends BaseActivity implements
     @Override
     public void onResume() {
         super.onResume();
+
         mainPresenter.getNavigationSettings();
         registerReceiver(myReceiver, new IntentFilter(INTENT_FILTER));
         mapFragment.onResume();
@@ -1506,6 +1513,9 @@ public class MainActivity extends BaseActivity implements
     }
 
     void getDeviceLocation() {
+
+
+        //else normal
         try {
             if (isLocationPermissionGranted) {
                 Task<Location> locationResult = mFusedLocation.getLastLocation();
@@ -1583,15 +1593,15 @@ public class MainActivity extends BaseActivity implements
         if(uRole==1){
             navigationView.getMenu().findItem(R.id.nav_ongoing_rides).setVisible(true);
         }
-        String userStatus=user.getBlocked();
-        if(userStatus.equals("1")){
-            try {
-                startActivity(new Intent(this, UserBlocked.class));
-                //finish();
-            }catch (Exception e){
-                System.out.println(e.getMessage());
-            }
-        }
+ //       String userStatus=user.getBlocked();
+//        if(userStatus.equals("1")){
+//            try {
+//                startActivity(new Intent(this, UserBlocked.class));
+//                //finish();
+//            }catch (Exception e){
+//                System.out.println(e.getMessage());
+//            }
+//        }
         String dd = LocaleHelper.getLanguage(this);
         String userLanguage = (user.getLanguage() == null) ? Constants.Language.ENGLISH : user.getLanguage();
         if (!userLanguage.equalsIgnoreCase(dd)) {
@@ -1952,7 +1962,41 @@ public class MainActivity extends BaseActivity implements
                 }
             }
 
-            hideLoading();
+            /**
+             * Added by Manisha Date-03/10/2022
+             * Issue - CHAKKA-100
+             * Reason - when entering both location and click on search ride then estimate page will be shown ,if we click on current location logo then in source current location entered but estimate page not updated.
+             */
+            //if fragment is boook ride then then set fragmnet to null and open locationpick activity
+//-----------------------------
+            FragmentManager fragmentManager = MainActivity.this.getSupportFragmentManager();
+            List<Fragment> fragments = fragmentManager.getFragments();
+            if(fragments != null){
+                for(Fragment fragment : fragments){
+                    if(fragment != null && fragment.isVisible())
+                        if(fragment instanceof BookRideFragment){
+                            changeFragment(null);
+
+                            CURRENT_STATUS = EMPTY;
+                                Intent sourceIntent = new Intent(this, LocationPickActivity.class);
+                                sourceIntent.putExtra("actionName", Constants.LocationActions.SELECT_SOURCE);
+                                sourceIntent.putExtra("sAdd", sourceTxt.getText().toString());
+                                if (!destinationTxt.getText().toString().equalsIgnoreCase("Where to?"))
+                                    sourceIntent.putExtra("dAdd", destinationTxt.getText().toString());
+                                startActivityForResult(sourceIntent, REQUEST_PICK_LOCATION);
+
+                        }
+                }
+            }else{
+                hideLoading();
+            }
+            /**
+             * End of added code
+             */
+
+//-------------------------------
+
+//            hideLoading();
         } else getLocationPermission();
     }
 

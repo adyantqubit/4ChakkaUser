@@ -41,6 +41,8 @@ import android.widget.Toast;
 
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.RequestOptions;
+import com.movinggoods.app.data.network.model.User;
+import com.movinggoods.app.ui.activity.user_blocked.UserBlocked;
 import com.rbrooks.indefinitepagerindicator.IndefinitePagerIndicator;
 import com.movinggoods.app.BuildConfig;
 import com.movinggoods.app.R;
@@ -292,42 +294,56 @@ public class BookRideFragment extends BaseFragment implements BookRideIView {
 //                                .show();
 //                }
 
+                /**
+                 * Added by Manisha date-02/10/2022
+                 */
+                presenter.getUserInfo();
+                /**
+                 * End of added code
+                 */
+
+
                 //Added by Manisha Date-10/08/2022
-            if(!Objects.isNull(RIDE_REQUEST.get(PAYMENT_MODE))){
-                if (Objects.requireNonNull(RIDE_REQUEST.get(PAYMENT_MODE)).toString()
-                        .equals(Constants.PaymentMode.CARD)) {
-
-                    if (RIDE_REQUEST.containsKey(CARD_LAST_FOUR)) {
-
-                        sendRequest();
-                    }
-                    else {
-                        Toast.makeText(getActivity().getApplicationContext(),
-                                        getResources().getString(R.string.choose_card), Toast.LENGTH_SHORT)
-                                .show();
-                    }
-                }
-                else  if (Objects.requireNonNull(RIDE_REQUEST.get(PAYMENT_MODE)).toString()
-                        .equals(Constants.PaymentMode.CASH)) {
-                        sendRequest();
-                }
-            } else {
-                sendRequest();
-            }
-                break;
-            case R.id.view_coupons:
-                Toasty.info(getContext(),"This feature is under development",Toast.LENGTH_LONG).show();
-//                showLoading();
-//                try {
-//                    presenter.getCouponList();
-//                } catch (Exception e) {
-//                    e.printStackTrace();
-//                    try {
-//                        hideLoading();
-//                    } catch (Exception e1) {
-//                        e1.printStackTrace();
+//            if(!Objects.isNull(RIDE_REQUEST.get(PAYMENT_MODE))){
+//                if (Objects.requireNonNull(RIDE_REQUEST.get(PAYMENT_MODE)).toString()
+//                        .equals(Constants.PaymentMode.CARD)) {
+//
+//                    if (RIDE_REQUEST.containsKey(CARD_LAST_FOUR)) {
+//
+//                        sendRequest();
+//                    }
+//                    else {
+//                        Toast.makeText(getActivity().getApplicationContext(),
+//                                        getResources().getString(R.string.choose_card), Toast.LENGTH_SHORT)
+//                                .show();
 //                    }
 //                }
+//                else  if (Objects.requireNonNull(RIDE_REQUEST.get(PAYMENT_MODE)).toString()
+//                        .equals(Constants.PaymentMode.CASH)) {
+//                        sendRequest();
+//                }
+//            } else {
+//                sendRequest();
+//            }
+                break;
+            case R.id.view_coupons:
+                
+              Toasty.info(getContext(),"This feature is under development",Toast.LENGTH_LONG).show();
+                
+
+                
+              //  showLoading();
+               // try {
+              //      presenter.getCouponList();
+              //  } catch (Exception e) {
+              //      e.printStackTrace();
+               //     try {
+               //         hideLoading();
+               //     } catch (Exception e1) {
+               //         e1.printStackTrace();
+                //    }
+               // }
+               
                 break;
             case R.id.tv_change:
                 ((MainActivity) Objects.requireNonNull(getActivity())).updatePaymentEntities();
@@ -573,6 +589,50 @@ public class BookRideFragment extends BaseFragment implements BookRideIView {
 
         }
     }
+
+    /**
+     * Added by Manisha Date-02/10/2022
+     *
+     */
+    @Override
+    public void onSuccess(User user) {
+        String userStatus=user.getBlocked();
+        if(userStatus.equals("1")){
+            try {
+                startActivity(new Intent(getContext(), UserBlocked.class));
+                //finish();
+            }catch (Exception e){
+                System.out.println(e.getMessage());
+            }
+        }else{
+            if(!Objects.isNull(RIDE_REQUEST.get(PAYMENT_MODE))){
+                if (Objects.requireNonNull(RIDE_REQUEST.get(PAYMENT_MODE)).toString()
+                        .equals(Constants.PaymentMode.CARD)) {
+
+                    if (RIDE_REQUEST.containsKey(CARD_LAST_FOUR)) {
+
+                        sendRequest();
+                    }
+                    else {
+                        Toast.makeText(getActivity().getApplicationContext(),
+                                        getResources().getString(R.string.choose_card), Toast.LENGTH_SHORT)
+                                .show();
+                    }
+                }
+                else  if (Objects.requireNonNull(RIDE_REQUEST.get(PAYMENT_MODE)).toString()
+                        .equals(Constants.PaymentMode.CASH)) {
+                    sendRequest();
+                }
+            } else {
+                sendRequest();
+            }
+        }
+    }
+
+    /**
+     * End of added code
+     */
+
     private EstimateFare mEstimateFare;
     private boolean isFromAdapter = true;
     private int servicePos = 0;
