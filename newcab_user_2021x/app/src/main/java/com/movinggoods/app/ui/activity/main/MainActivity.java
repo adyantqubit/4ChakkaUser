@@ -111,6 +111,7 @@ import com.movinggoods.app.data.network.model.Provider;
 import com.movinggoods.app.data.network.model.SettingsResponse;
 import com.movinggoods.app.data.network.model.User;
 import com.movinggoods.app.data.network.model.UserAddress;
+import com.movinggoods.app.ui.activity.account.AccountActivity;
 import com.movinggoods.app.ui.activity.coupon.CouponActivity;
 import com.movinggoods.app.ui.activity.help.HelpActivity;
 import com.movinggoods.app.ui.activity.invite_friend.InviteFriendActivity;
@@ -804,7 +805,6 @@ public class MainActivity extends BaseActivity implements
     @Override
     public void onResume() {
         super.onResume();
-
         mainPresenter.getNavigationSettings();
         registerReceiver(myReceiver, new IntentFilter(INTENT_FILTER));
         mapFragment.onResume();
@@ -886,6 +886,9 @@ public class MainActivity extends BaseActivity implements
             case R.id.nav_ongoing_rides:
                 startActivity(new Intent(this, OngoingRideDetailActivity.class));
                 break;
+            /**
+             * End of code addition
+             */
             case R.id.nav_coupon:
                 //Toasty.info(getApplicationContext(),"This feature is under development.",Toast.LENGTH_LONG).show();
                 startActivity(new Intent(this, CouponActivity.class));
@@ -893,6 +896,17 @@ public class MainActivity extends BaseActivity implements
             case R.id.nav_wallet:
                 startActivity(new Intent(this, WalletActivity.class));
                 break;
+            /**
+             * Added by Ashish on 26-09-2022
+             * Issue No - Chakka-129
+             * Reason - Payment gateway integration
+             */
+            case R.id.nav_withdraw:
+                startActivity(new Intent(getApplicationContext(), AccountActivity.class));
+                break;
+            /**
+             * End of code addition
+             */
             case R.id.nav_passbook:
                 startActivity(new Intent(this, WalletHistoryActivity.class));
                 break;
@@ -1513,9 +1527,6 @@ public class MainActivity extends BaseActivity implements
     }
 
     void getDeviceLocation() {
-
-
-        //else normal
         try {
             if (isLocationPermissionGranted) {
                 Task<Location> locationResult = mFusedLocation.getLastLocation();

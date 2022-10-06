@@ -2,6 +2,7 @@ package com.movinggoods.app.data.network;
 
 import com.akexorcist.googledirection.model.Direction;
 import com.google.gson.JsonObject;
+import com.movinggoods.app.data.network.model.AccountResponse;
 import com.movinggoods.app.data.network.model.AddWallet;
 import com.movinggoods.app.data.network.model.AddressResponse;
 import com.movinggoods.app.data.network.model.BrainTreeResponse;
@@ -323,6 +324,31 @@ public interface ApiInterface {
     @POST("api/user/oauth/token/otp/phone")
     Observable<Token> loginUsingOTPOnPhone(@FieldMap HashMap<String, Object> params);
 
+    /**
+     * Added by Ashish on 25-09-2022
+     * Issue No - Chakka-92
+     * Reason - Payment gateway integration
+     */
+
+    @FormUrlEncoded
+    @POST("api/user/createCashfreeOrder")
+    Observable<JsonObject> createCashfreeOrder(@Field("amount") String amount);
+
+    @FormUrlEncoded
+    @POST("api/user/addMoneyCashfree")
+    Observable<AddWallet> addMoneyCashfree(@Field("amount") String amount);
+
+    @GET("api/user/account")
+    Observable<AccountResponse> getAccount();
+    @POST("api/user/account")
+    Observable<AccountResponse> addAccount(@QueryMap Map<String, String> params);
+
+    @POST("api/user/withdrawAmount")
+    Observable<Object> withdrawAmount(@QueryMap Map<String, String> params);
+
+    /**
+     * End of code addition
+     */
 //    @FormUrlEncoded
 //    @POST("api/user/payment")
 //    Observable<PaytmObject> payTmChecksum(@Field("request_id")String request_id,@Field("payment_mode")String payment_mode);

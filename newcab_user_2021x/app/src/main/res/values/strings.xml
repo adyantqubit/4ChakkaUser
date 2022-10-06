@@ -78,6 +78,9 @@
     <string name="coupon">Coupon</string>
     <string name="view_coupon">View Coupons</string>
     <string name="wallet">Wallet</string>
+    <!--    Added by Ashish for payment gateway-->
+    <string name="withdraw">Withdraw Money</string>
+    <!--    end of code addition-->
     <string name="passbook">Passbook</string>
     <string name="help">Help</string>
     <string name="share">Share</string>
@@ -178,10 +181,7 @@
     <string name="cancel_request">Cancel Request</string>
     <string name="are_sure_you_want_to_cancel_the_request">Are you sure you want to cancel the request</string>
     <string name="invalid_first_name">Please enter first name</string>
-    <!--Added by-Ashish on 15-06-2022    -->
-    <string name="invalid_first_name_structure1">Please provide valid first name</string>
-    <string name="invalid_first_name_structure2">First name can not be just numbers</string>
-    <!--Completion of added code    -->
+
     <string name="invalid_last_name">Please enter last name</string>
     <!--Added by-Ashish on 15-06-2022    -->
     <string name="invalid_last_name_structure1">Please provide valid last name</string>
@@ -203,7 +203,19 @@
     <string name="invalid_firm_name">Please enter Firm name</string>
     <string name="invalid_firm_address">Please enter Firm address</string>
     <!--End of added code   -->
-
+    <!--Added by-Ashish on 17-06-2022    -->
+    <string name="account_added">Account added successfully. Please wait for verification</string>
+    <!--Completion of added code    -->
+    <!--Added by-Ashish on 15-06-2022    -->
+    <string name="invalid_account_holder_name">Please enter account holder name</string>
+    <string name="invalid_account_holder_address">Please enter Address</string>
+    <string name="invalid_first_name_structure1">Please provide valid first name</string>
+    <string name="invalid_first_name_structure2">First name can not be just numbers</string>
+    <string name="invalid_account_holder_name_structure1">Please provide valid account holder name</string>
+    <string name="invalid_account_holder_name_structure2">Account holder name can not be just numbers</string>
+    <string name="invalid_account_holder_address_structure1">Please provide valid Address</string>
+    <string name="invalid_account_holder_address_structure2">Address can not be just numbers</string>
+    <!--Completion of added code    -->
     <string name="invalid_device_token">Invalid device token</string>
     <string name="invalid_device_id">Invalid device id</string>
     <string name="you_have_been_successfully_registered">"Congratulations!! You are registered"</string>

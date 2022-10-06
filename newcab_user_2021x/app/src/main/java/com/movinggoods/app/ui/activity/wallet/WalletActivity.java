@@ -18,7 +18,16 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.cashfree.pg.api.CFPaymentGatewayService;
+import com.cashfree.pg.core.api.CFSession;
+import com.cashfree.pg.core.api.CFTheme;
+import com.cashfree.pg.core.api.callback.CFCheckoutResponseCallback;
+import com.cashfree.pg.core.api.utils.CFErrorResponse;
+import com.cashfree.pg.ui.api.CFDropCheckoutPayment;
+import com.cashfree.pg.ui.api.CFPaymentComponent;
 import com.google.gson.Gson;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import com.movinggoods.app.data.network.model.Wallet;
 import com.movinggoods.app.data.network.model.WalletResponse;
 import com.razorpay.Checkout;
@@ -51,7 +60,16 @@ import static com.movinggoods.app.MvpApplication.isPayumoney;
 import static com.movinggoods.app.data.SharedHelper.getKey;
 import static com.movinggoods.app.ui.activity.payment.PaymentActivity.PICK_PAYMENT_METHOD;
 
-public class WalletActivity extends BaseActivity implements WalletIView {
+/**
+ * Added by Ashish on 25-09-2022
+ * Issue No - Chakka-92
+ * Reason - Payment gateway integration
+ */
+//public class WalletActivity extends BaseActivity implements WalletIView {
+public class WalletActivity extends BaseActivity implements WalletIView, CFCheckoutResponseCallback {
+    /**
+     * End of code addition
+     */
 
     private static final String TAG = "WalletActivity";
     @BindView(R.id.wallet_balance)
@@ -92,6 +110,15 @@ public class WalletActivity extends BaseActivity implements WalletIView {
 
     private static final int BRAINTREE_PAYMENT_REQUEST_CODE = 101;
 
+    /**
+     * Added by Ashish on 25-09-2022
+     * Issue No - Chakka-92
+     * Reason - Payment gateway integration
+     */
+    CFSession.Environment cfEnvironment = CFSession.Environment.SANDBOX;
+    /**
+     * End of code addition
+     */
 
     @Override
     public int getLayoutId() {
@@ -106,6 +133,20 @@ public class WalletActivity extends BaseActivity implements WalletIView {
         presenter.attachView(this);
         // Activity title will be updated after the locale has changed in Runtime
         setTitle(getString(R.string.wallet));
+
+        /**
+         * Added by Ashish on 25-09-2022
+         * Issue No - Chakka-92
+         * Reason - Payment gateway integration
+         */
+        try {
+            CFPaymentGatewayService.getInstance().setCheckoutCallback(this);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        /**
+         * End of code addition
+         */
 
         _199.setText(SharedHelper.getKey(this, "currency") + " " + getString(R.string._199));
         _599.setText(SharedHelper.getKey(this, "currency") + " " + getString(R.string._599));
@@ -169,7 +210,22 @@ public class WalletActivity extends BaseActivity implements WalletIView {
                     return;
                 }
                 if(BaseActivity.online){
-                    startPaymentRaz();
+                    /**
+                     * Commented by Ashish
+                     */
+//                    startPaymentRaz();
+                    /**
+                     * End of comment
+                     */
+                    /**
+                     * Added by Ashish on 25-09-2022
+                     * Issue No - Chakka-92
+                     * Reason - Payment gateway integration
+                     */
+                    startPaymentCashfree();
+                    /**
+                     * End of code addition
+                     */
                 }else{
                     Intent intent = new Intent(baseActivity(), PaymentActivity.class);
                     intent.putExtra("hideCash", true);
@@ -244,6 +300,91 @@ public class WalletActivity extends BaseActivity implements WalletIView {
     String name;
     String email;
     String phone;
+
+    /**
+     * Added by Ashish on 25-09-2022
+     * Issue No - Chakka-92
+     * Reason - Payment gateway integration
+     */
+    public void startPaymentCashfree() {
+        presenter.createCashfreeOrder(amount.getText().toString());
+
+    }
+
+    @Override
+    public void onCreateCashfreeOrderSuccess(JsonObject obj) {
+        //start payment
+        initiateCashfreePayment(obj);
+
+    }
+
+    private void initiateCashfreePayment(JsonObject obj) {
+        JsonElement je=obj.get("order_id");
+        String order_id=je.getAsString();
+        je=obj.get("order_token");
+        String order_token=je.getAsString();
+
+        try {
+            CFSession cfSession = new CFSession.CFSessionBuilder()
+                    .setEnvironment(cfEnvironment)
+                    .setOrderToken(order_token)
+                    .setOrderId(order_id)
+                    .build();
+            CFPaymentComponent cfPaymentComponent = new CFPaymentComponent.CFPaymentComponentBuilder()
+                    // Shows only Card and UPI modes
+                    .add(CFPaymentComponent.CFPaymentModes.CARD)
+                    .add(CFPaymentComponent.CFPaymentModes.UPI)
+                    .build();
+            // Replace with your application's theme colors
+            CFTheme cfTheme = new CFTheme.CFThemeBuilder()
+                    .setNavigationBarBackgroundColor("#fc2678")
+                    .setNavigationBarTextColor("#ffffff")
+                    .setButtonBackgroundColor("#fc2678")
+                    .setButtonTextColor("#ffffff")
+                    .setPrimaryTextColor("#000000")
+                    .setSecondaryTextColor("#000000")
+                    .build();
+            CFDropCheckoutPayment cfDropCheckoutPayment = new CFDropCheckoutPayment.CFDropCheckoutPaymentBuilder()
+                    .setSession(cfSession)
+                    //.setCFUIPaymentModes(cfPaymentComponent)
+                    .setCFNativeCheckoutUITheme(cfTheme)
+                    .build();
+            CFPaymentGatewayService gatewayService = CFPaymentGatewayService.getInstance();
+            gatewayService.doPayment(WalletActivity.this, cfDropCheckoutPayment);
+        } catch (Exception exception) {
+            exception.printStackTrace();
+        }
+    }
+
+    @Override
+    public void onPaymentVerify(String s) {
+        try {
+            Toast.makeText(this, "Payment Successful "+s, Toast.LENGTH_LONG).show();
+            addMoneyCashfree();
+        } catch (Exception e) {
+            Log.e(TAG, "Exception in onPaymentSuccess", e);
+        }
+    }
+
+    @Override
+    public void onPaymentFailure(CFErrorResponse cfErrorResponse, String s) {
+        try {
+            Toast.makeText(this, "Payment failed: " +cfErrorResponse+"\n"+s, Toast.LENGTH_LONG).show();
+        } catch (Exception e) {
+            Log.e(TAG, "Exception in onPaymentError", e);
+        }
+    }
+
+    private void addMoneyCashfree() {
+
+        showLoading();
+        presenter.addMoneyCashfree(amount.getText().toString());
+    }
+
+    /**
+     * End of code addition
+     */
+
     public void startPaymentRaz() {
         /*
           You need to pass current activity in order to let Razorpay create CheckoutActivity

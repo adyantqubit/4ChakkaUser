@@ -319,6 +319,12 @@
             </intent-filter>
         </receiver>
 
+        <activity
+            android:name=".ui.activity.account.AccountActivity"
+            android:label="Account"
+            android:screenOrientation="portrait"
+            />
+
 <!--        test-->
         <meta-data
             android:name="com.razorpay.ApiKey"
