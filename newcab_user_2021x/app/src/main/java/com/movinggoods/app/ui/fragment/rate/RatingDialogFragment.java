@@ -91,12 +91,21 @@ public class RatingDialogFragment extends BaseBottomSheetDialogFragment implemen
         } catch (Exception e1) {
             e1.printStackTrace();
         }
-        dismiss();
+        /**
+         * commented by Ashish
+         * It dismisses current fragment before removing firebase reference
+         */
+        //dismiss();
        // Objects.requireNonNull(getActivity()).sendBroadcast(new Intent(INTENT_FILTER));
         ((MainActivity) Objects.requireNonNull(getContext())).changeFlow(EMPTY);
         if (!TextUtils.isEmpty(chatPath))
             FirebaseDatabase.getInstance().getReference().child(chatPath).removeValue();
 
+        //getFragmentManager().beginTransaction().remove(this).commitAllowingStateLoss();
+        /**
+         * added by Ashish
+         */
+        dismiss();
 
     }
 

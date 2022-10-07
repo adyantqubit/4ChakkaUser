@@ -545,6 +545,15 @@ public class InvoiceFragment extends BaseFragment implements InvoiceIView {
                 break;
             case R.id.done:
                 ((MainActivity) Objects.requireNonNull(getContext())).changeFlow(RATING);
+                /**
+                 * Added by Ashish on 07-10-2022
+                 * Issue No -Chakka 74
+                 * Reason- break was not there thats why changeFlow() was called two times
+                 */
+                break;
+            /**
+             * End of code addition
+             */
             case R.id.ivInvoice:
                 ((MainActivity) Objects.requireNonNull(getContext())).changeFlow(RATING);
                 break;
