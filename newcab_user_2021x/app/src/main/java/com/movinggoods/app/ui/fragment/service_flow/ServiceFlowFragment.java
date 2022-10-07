@@ -269,6 +269,10 @@ public class ServiceFlowFragment extends BaseFragment
 
         otp.setText(getString(R.string.otp_, datum.getOtp()));
         otp.setVisibility(showOTP ? View.VISIBLE : View.GONE);
+        /**
+         * added by ashish on 07-10-2022
+         */
+        providerEta.setVisibility(View.GONE);
 
         shareRideText = getString(R.string.app_name) + ": "
                 + datum.getUser().getFirstName() + " " + datum.getUser().getLastName() + " voyage avec "
@@ -297,6 +301,10 @@ public class ServiceFlowFragment extends BaseFragment
                 sharedRide.setEnabled(false);
                 break;
             default:
+                /**
+                 * added by ashish on 07-10-2022
+                 */
+                providerEta.setVisibility(View.GONE);
                 break;
         }
 
@@ -500,8 +508,8 @@ boolean popupshowed=false;
                                         if (arrivalTime.contains("mins"))
                                             arrivalTime = arrivalTime.replace("mins", "min");
 
-                                        providerEta.setText(String.format("ETA : %s", arrivalTime));
-                                        String currentETAtime=providerEta.getText().toString();
+//                                        providerEta.setText(String.format("ETA : %s", arrivalTime));
+//                                        String currentETAtime=providerEta.getText().toString();
                                         /**
                                          * Commented and modified by- Ashish on 21-09-2022
                                          * Issue No - 4CH-11
@@ -513,10 +521,16 @@ boolean popupshowed=false;
 //                                                providerEta.setVisibility(View.VISIBLE);
 //                                        }
                                         if(arrivalTime.equals("1 min") || arrivalTime.equals("0 min") || !DATUM.getStatus().equalsIgnoreCase("started") ){
+
                                             providerEta.setVisibility(View.GONE);
                                         }else{
-                                            if(DATUM.getStatus().equalsIgnoreCase("started"))
+                                            if(DATUM.getStatus().equalsIgnoreCase("started")) {
+                                                /**
+                                                 * added by ashish on 07-10-2022
+                                                 */
+                                                providerEta.setText(String.format("ETA : %s", arrivalTime));
                                                 providerEta.setVisibility(View.VISIBLE);
+                                            }
                                         }
                                         /**
                                          * End of code modification
