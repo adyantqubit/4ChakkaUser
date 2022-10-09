@@ -39,53 +39,47 @@
             android:padding="8dp"
             app:srcCompat="@drawable/ic_chat" />
 
-        <RelativeLayout
+
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="end"
-            android:gravity="end">
+            android:gravity="end"
+            >
+
 
             <TextView
                 android:id="@+id/provider_eta"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/text_20"
-                android:layout_marginTop="@dimen/text_20"
-
+                android:layout_height="30dp"
+                android:layout_gravity="center_vertical"
+               android:gravity="center_vertical"
                 android:background="@drawable/button_bkg_rectangle"
                 android:ellipsize="end"
                 android:fontFamily="@font/clanpro_medium"
-                android:gravity="end"
                 android:maxLines="1"
                 android:padding="8dp"
                 android:singleLine="true"
                 android:text="0 min"
                 android:textColor="@color/colorPrimaryText"
-                android:visibility="gone" />
+                />
 
             <ImageView
                 android:id="@+id/nav_down"
                 android:layout_width="56dp"
                 android:layout_height="56dp"
-                android:layout_marginStart="8dp"
-
+                android:src="@drawable/ic_bottomsheet_nav_down"
                 android:backgroundTint="#000"
                 android:elevation="2dp"
                 android:fontFamily="@font/clanpro_medium"
-                android:gravity="center"
+
                 android:padding="7dp"
                 android:textColor="@color/white"
-                android:textSize="@dimen/text_14" />
+                android:textSize="@dimen/text_14"
 
+                />
 
-            <!--            <com.google.android.material.floatingactionbutton.FloatingActionButton-->
-<!--                android:id="@+id/nav_down"-->
-<!--                android:layout_width="wrap_content"-->
-<!--                android:backgroundTint="@color/white"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                app:srcCompat="@drawable/ic_bottomsheet_nav_down" />-->
-
-        </RelativeLayout>
+        </LinearLayout>
 
     </LinearLayout>
 

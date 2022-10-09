@@ -130,11 +130,32 @@ public class ServiceFlowFragment extends BaseFragment
         callback = this;
         presenter.attachView(this);
        //presenter.checkStatus();
+       /**
+        *Added by Manisha Date-07/10/2022
+        * Issue - CHAKKA-85
+        * Reason - Ride fragment is changed when driver change their status so added arrow button for user's understading
+        */
         if(bsBehavior.getState()==BottomSheetBehavior.STATE_COLLAPSED) {
                 nav_down.setImageResource(R.drawable.ic_bottomsheet_nav_up);
         }else {
             nav_down.setImageResource(R.drawable.ic_bottomsheet_nav_down);
         }
+
+        bsBehavior.setBottomSheetCallback(new BottomSheetBehavior.BottomSheetCallback() {
+            @Override
+            public void onStateChanged(@NonNull View bottomSheet, int newState) {
+                if(bsBehavior.getState()==BottomSheetBehavior.STATE_COLLAPSED) {
+                    nav_down.setImageResource(R.drawable.ic_bottomsheet_nav_up);
+                }else {
+                    nav_down.setImageResource(R.drawable.ic_bottomsheet_nav_down);
+                }
+            }
+
+            @Override
+            public void onSlide(@NonNull View bottomSheet, float slideOffset) {
+
+            }
+        });
 
         nav_down.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -150,6 +171,10 @@ public class ServiceFlowFragment extends BaseFragment
                     }
                 }
             }
+            /**
+            * End of added code
+            */
+
         });
 
 
