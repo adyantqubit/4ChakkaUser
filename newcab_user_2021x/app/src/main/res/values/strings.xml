@@ -430,6 +430,23 @@
         <item>Female</item>
         <item>Male</item>
     </string-array>
+    <!--    /**-->
+    <!--    * Created by Ashish on 10-10-2022-->
+    <!--    * Issue No- Chakka-145-->
+    <!--    * Reason - to add goods type option at the time of booking-->
+    <!--    */-->
+    <string-array name="goods_types">
+        <item>Construction Materials</item>
+        <item>Furnitures</item>
+        <item>Spare Parts</item>
+        <item>Elcetrical Items</item>
+        <item>Cloth</item>
+        <item>Medical Equipments</item>
+        <item>Others</item>
+    </string-array>
+<!--    /**-->
+<!--    * End of code addition-->
+<!--    */-->
     <string name="user_app_link" translatable="false">https://play.google.com/store/apps/details?id=com.movinggoods.app</string>
     <string name="rides">Rides</string>
     <string name="change_language">Change Language</string>

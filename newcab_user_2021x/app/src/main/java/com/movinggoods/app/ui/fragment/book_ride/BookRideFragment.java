@@ -31,11 +31,14 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.view.animation.Animation;
 import android.view.animation.ScaleAnimation;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -132,6 +135,18 @@ public class BookRideFragment extends BaseFragment implements BookRideIView {
     TextView walletBalance;
     @BindView(R.id.llEstimatedFareContainer)
     LinearLayout llEstimatedFareContainer;
+    /**
+     * Added by Ashish on 10-10-2022
+     * Issue No- Chakka-145
+     * Reason - to add goods type option at the time of booking
+     */
+    @BindView(R.id.goods_spinner)
+    Spinner goodsSpinner;
+    @BindView(R.id.goods_type_other)
+    EditText goodsTypeOther;
+    /**
+     * End of code addition
+     */
     private int lastSelectCoupon = 0;
     private String mCouponStatus;
     private String paymentMode;
@@ -199,6 +214,35 @@ public class BookRideFragment extends BaseFragment implements BookRideIView {
                 getActivity().onBackPressed();
             }
         });
+
+        /**
+         * Added by Ashish on 10-10-2022
+         * Issue No- Chakka-145
+         * Reason - to add goods type option at the time of booking
+         */
+        ArrayAdapter<CharSequence> adapter=ArrayAdapter.createFromResource(getContext(),R.array.goods_types,android.R.layout.simple_spinner_dropdown_item);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        goodsSpinner.setAdapter(adapter);
+
+        goodsSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                if(goodsSpinner.getSelectedItem().toString().equals("Others")){
+                    goodsTypeOther.setVisibility(View.VISIBLE);
+                }else{
+                    goodsTypeOther.setVisibility(View.INVISIBLE);
+                }
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+
+            }
+        });
+        /**
+         * End of code addition
+         */
+
         // end of code additon
         return view;
     }
@@ -462,6 +506,7 @@ public class BookRideFragment extends BaseFragment implements BookRideIView {
 
                 }
                 else {
+
                     receiversPhoneNo = receiversContact.getText().toString();
                     HashMap<String, Object> map = new HashMap<>(RIDE_REQUEST);
                     map.put("use_wallet", useWallet.isChecked() ? 1 : 0);
@@ -469,19 +514,61 @@ public class BookRideFragment extends BaseFragment implements BookRideIView {
                     map.put("service_required", "none");
                     map.put("estimated_fare", estimatedFare.intValue());
                     map.put("receiver_contact", (receiversPhoneNo != null ? receiversPhoneNo : ""));
+
                     if (paymentMode != null && !paymentMode.equalsIgnoreCase("")) {
                         map.put("payment_mode", paymentMode);
                     } else {
                         map.put("payment_mode", "CASH");
                     }
-                    showLoading();
-                    try {
-                        dialog.dismiss();
-                        presenter.rideNow(map);
-
-                    } catch (Exception e) {
-                        e.printStackTrace();
+                    /**
+                     * Added by Ashish on 10-10-2022
+                     * Issue No- Chakka-145
+                     * Reason - to add goods type option at the time of booking
+                     */
+                    boolean canRide=false;
+                    if(goodsSpinner.getSelectedItem().toString().equals("Others")){
+                        if(goodsTypeOther.getText().toString().isEmpty()){
+                            canRide=false;
+                        }else{
+                            map.put("goods_type", goodsTypeOther.getText().toString());
+                            canRide=true;
+                        }
+                    }else {
+                        map.put("goods_type", goodsSpinner.getSelectedItem().toString());
+                        canRide=true;
                     }
+                    /**
+                     * End of code addition
+                     */
+                    /**
+                     * Commented and Modified by Ashish on 10-10-2022
+                     * Issue No- Chakka-145
+                     * Reason - to add goods type option at the time of booking
+                     */
+//                    showLoading();
+//                    try {
+//                        dialog.dismiss();
+//                        presenter.rideNow(map);
+//
+//                    } catch (Exception e) {
+//                        e.printStackTrace();
+//                    }
+                    if(canRide) {
+                        showLoading();
+                        try {
+                            dialog.dismiss();
+                            presenter.rideNow(map);
+
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                        }
+                    }else{
+                        Toasty.error(getContext(),"Please Enter type of good.",Toast.LENGTH_LONG).show();
+                        dialog.dismiss();
+                    }
+                    /**
+                     * End of code modification
+                     */
                 }
             }
         });
@@ -495,18 +582,62 @@ public class BookRideFragment extends BaseFragment implements BookRideIView {
                 map.put("promocode_id", lastSelectCoupon);
                 map.put("service_required", "none");
                 map.put("estimated_fare", estimatedFare.intValue());
+
                 if (paymentMode != null && !paymentMode.equalsIgnoreCase("")){
                     map.put("payment_mode", paymentMode);
                 }else{
                     map.put("payment_mode", "CASH");
                 }
-                showLoading();
-                try {
-                    presenter.rideNow(map);
-                    dialog.dismiss();
-                } catch (Exception e) {
-                    e.printStackTrace();
+
+                /**
+                 * Added by Ashish on 10-10-2022
+                 * Issue No- Chakka-145
+                 * Reason - to add goods type option at the time of booking
+                 */
+                boolean canRide=false;
+                if(goodsSpinner.getSelectedItem().toString().equals("Others")){
+                    if(goodsTypeOther.getText().toString().isEmpty()){
+                        canRide=false;
+                    }else{
+                        map.put("goods_type", goodsTypeOther.getText().toString());
+                        canRide=true;
+                    }
+                }else {
+                    map.put("goods_type", goodsSpinner.getSelectedItem().toString());
+                    canRide=true;
                 }
+                /**
+                 * End of code addition
+                 */
+                /**
+                 * Commented and Modified by Ashish on 10-10-2022
+                 * Issue No- Chakka-145
+                 * Reason - to add goods type option at the time of booking
+                 */
+//                    showLoading();
+//                    try {
+//                        dialog.dismiss();
+//                        presenter.rideNow(map);
+//
+//                    } catch (Exception e) {
+//                        e.printStackTrace();
+//                    }
+                if(canRide) {
+                    showLoading();
+                    try {
+                        dialog.dismiss();
+                        presenter.rideNow(map);
+
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+                }else{
+                    Toasty.error(getContext(),"Please Enter type of good.",Toast.LENGTH_LONG).show();
+                    dialog.dismiss();
+                }
+                /**
+                 * End of code modification
+                 */
             }
         });
     }
