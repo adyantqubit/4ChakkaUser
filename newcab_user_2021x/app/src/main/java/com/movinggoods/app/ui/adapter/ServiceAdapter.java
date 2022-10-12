@@ -72,8 +72,20 @@ public class ServiceAdapter extends RecyclerView.Adapter<ServiceAdapter.MyViewHo
     public void onBindViewHolder(@NonNull MyViewHolder holder,
                                  @SuppressLint("RecyclerView") int position) {
         Service obj = list.get(position);
-        if (obj != null)
-            holder.serviceName.setText(getNameResult(obj.getName()));
+        if (obj != null) {
+            //Commented by Manisha  Date-11/10/2022
+           // holder.serviceName.setText(getNameResult(obj.getName()));
+            //End of Comment
+            /**
+             * Added by manisha Date-11/10/2022
+             * CHAKKA-144
+             * Reason-Need to display capacity of vehicle with service name
+             */
+            holder.serviceName.setText(getNameResult(obj.getName())+System.getProperty("line.separator")+"Capacity : "+obj.getCapacity());
+            /**
+             * Ennd of added code
+             */
+        }
         if (estimateFare != null) {
             holder.estimated_fixed.setVisibility(View.VISIBLE);
             holder.price.setVisibility(View.VISIBLE);
@@ -192,6 +204,9 @@ public class ServiceAdapter extends RecyclerView.Adapter<ServiceAdapter.MyViewHo
             mFrame_service = view.findViewById(R.id.frame_service);
             estimated_fixed = view.findViewById(R.id.estimated_fixed);
             serviceName = view.findViewById(R.id.service_name);
+            serviceName.setLines(2);
+            serviceName.setMaxLines(2);
+            serviceName.setMinLines(2);
             price = view.findViewById(R.id.price);
             image = view.findViewById(R.id.image);
             itemView = view.findViewById(R.id.item_view);

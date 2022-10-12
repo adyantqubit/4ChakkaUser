@@ -86,7 +86,6 @@
         android:ellipsize="end"
         android:fontFamily="@font/clanpro_narrnews"
         android:gravity="center"
-        android:singleLine="true"
         android:text="@string/estimated_fare"
         android:textAllCaps="false"
         android:textColor="@color/colorAccent"
