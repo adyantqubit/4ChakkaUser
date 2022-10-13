@@ -14,6 +14,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.RequestOptions;
@@ -81,9 +82,10 @@ public class ServiceAdapter extends RecyclerView.Adapter<ServiceAdapter.MyViewHo
              * CHAKKA-144
              * Reason-Need to display capacity of vehicle with service name
              */
-            holder.serviceName.setText(getNameResult(obj.getName())+System.getProperty("line.separator")+"Capacity : "+obj.getCapacity());
+
+            holder.serviceName.setText(getNameResult(obj.getName())+System.getProperty("line.separator")+"Capacity : "+obj.getCapacity()+" "+obj.getCapacityUnit());
             /**
-             * Ennd of added code
+             * End of added code
              */
         }
         if (estimateFare != null) {

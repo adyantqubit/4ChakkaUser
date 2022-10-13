@@ -51,6 +51,10 @@ public class Service implements Serializable {
     @Expose
     private int status;
 
+    @SerializedName("capacity_unit")
+    @Expose
+    private String capacityUnit;
+
     transient
     private String estimatedFare;
 
@@ -183,5 +187,13 @@ public class Service implements Serializable {
 
     public void setRentalHourPackage(List<RentalHourPackage> rentalHourPackage) {
         this.rentalHourPackage = rentalHourPackage;
+    }
+
+    public String getCapacityUnit() {
+        return capacityUnit;
+    }
+
+    public void setCapacityUnit(String capacityUnit) {
+        this.capacityUnit = capacityUnit;
     }
 }

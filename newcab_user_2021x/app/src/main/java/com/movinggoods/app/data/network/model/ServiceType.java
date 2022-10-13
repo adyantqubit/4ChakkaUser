@@ -41,6 +41,11 @@ public class ServiceType {
     @Expose
     private double waitingMinCharge;
 
+
+    @SerializedName("capacity_unit")
+    @Expose
+    private String capacityUnit;
+
     public double getWaitingMinCharge() {
         return waitingMinCharge;
     }
@@ -137,4 +142,11 @@ public class ServiceType {
         this.status = status;
     }
 
+    public String getCapacityUnit() {
+        return capacityUnit;
+    }
+
+    public void setCapacityUnit(String capacityUnit) {
+        this.capacityUnit = capacityUnit;
+    }
 }
