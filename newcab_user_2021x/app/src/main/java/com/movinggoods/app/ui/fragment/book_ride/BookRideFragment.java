@@ -571,7 +571,7 @@ public class BookRideFragment extends BaseFragment implements BookRideIView {
                             e.printStackTrace();
                         }
                     }else{
-                        Toasty.error(getContext(),"Please Enter type of good.",Toast.LENGTH_LONG).show();
+                        Toasty.error(getContext(),"Please Enter type of goods.",Toast.LENGTH_LONG).show();
                         dialog.dismiss();
                     }
                     /**
@@ -611,7 +611,7 @@ public class BookRideFragment extends BaseFragment implements BookRideIView {
                         canRide=true;
                     }
                 }else {
-                    if(goodsSpinner.getSelectedItem().toString().equalsIgnoreCase("Please Choose Goods Type")){
+                    if(goodsSpinner.getSelectedItem().toString().equalsIgnoreCase("Select Goods Type")){
                         canRide=false;
                     }
                     else{
@@ -619,6 +619,7 @@ public class BookRideFragment extends BaseFragment implements BookRideIView {
                         canRide=true;
                     }
                 }
+
                 /**
                  * End of code addition
                  */
@@ -645,7 +646,7 @@ public class BookRideFragment extends BaseFragment implements BookRideIView {
                         e.printStackTrace();
                     }
                 }else{
-                    Toasty.error(getContext(),"Please Enter type of good.",Toast.LENGTH_LONG).show();
+                    Toasty.error(getContext(),"Please Enter type of goods.",Toast.LENGTH_LONG).show();
                     dialog.dismiss();
                 }
                 /**
