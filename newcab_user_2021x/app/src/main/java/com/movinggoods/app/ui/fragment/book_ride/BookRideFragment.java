@@ -526,17 +526,25 @@ public class BookRideFragment extends BaseFragment implements BookRideIView {
                      * Reason - to add goods type option at the time of booking
                      */
                     boolean canRide=false;
-                    if(goodsSpinner.getSelectedItem().toString().equals("Others")){
-                        if(goodsTypeOther.getText().toString().isEmpty()){
-                            canRide=false;
-                        }else{
-                            map.put("goods_type", goodsTypeOther.getText().toString());
-                            canRide=true;
+
+
+                        if(goodsSpinner.getSelectedItem().toString().equals("Others")){
+                            if(goodsTypeOther.getText().toString().isEmpty()){
+                                canRide=false;
+                            }else{
+                                map.put("goods_type", goodsTypeOther.getText().toString());
+                                canRide=true;
+                            }
+                        }else {
+                            if(goodsSpinner.getSelectedItem().toString().equalsIgnoreCase("Select Goods Type")){
+                                canRide=false;
+                            }
+                            else{
+                                    map.put("goods_type", goodsSpinner.getSelectedItem().toString());
+                                    canRide=true;
+                            }
                         }
-                    }else {
-                        map.put("goods_type", goodsSpinner.getSelectedItem().toString());
-                        canRide=true;
-                    }
+
                     /**
                      * End of code addition
                      */
@@ -603,8 +611,13 @@ public class BookRideFragment extends BaseFragment implements BookRideIView {
                         canRide=true;
                     }
                 }else {
-                    map.put("goods_type", goodsSpinner.getSelectedItem().toString());
-                    canRide=true;
+                    if(goodsSpinner.getSelectedItem().toString().equalsIgnoreCase("Please Choose Goods Type")){
+                        canRide=false;
+                    }
+                    else{
+                        map.put("goods_type", goodsSpinner.getSelectedItem().toString());
+                        canRide=true;
+                    }
                 }
                 /**
                  * End of code addition

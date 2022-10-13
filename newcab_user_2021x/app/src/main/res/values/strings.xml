@@ -435,6 +435,7 @@
     <!--    * Reason - to add goods type option at the time of booking-->
     <!--    */-->
     <string-array name="goods_types">
+        <item>Select Goods Type</item>
         <item>Construction Materials</item>
         <item>Furnitures</item>
         <item>Spare Parts</item>

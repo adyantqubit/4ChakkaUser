@@ -67,71 +67,7 @@
             android:textSize="@dimen/text_12" />
 
     </LinearLayout>
-<!--    /**-->
-<!--    * Added by Ashish on 10-10-2022-->
-<!--    * Issue No- Chakka-145-->
-<!--    * Reason - to add goods type option at the time of booking-->
-<!--    */-->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:background="@color/white"
-        android:paddingLeft="10dp"
-        android:paddingRight="10dp"
-        android:weightSum="4">
-        <TextView
-            android:id="@+id/selected_good_type"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:text="Good Type"
-            android:fontFamily="@font/clanpro_narrnews"
-            android:textColor="@color/colorPrimaryText"
-            android:padding="2dp"
-            android:textSize="@dimen/text_14"
-            android:gravity="center_vertical"
-            android:layout_weight="3"/>
-        <Spinner
-            android:id="@+id/goods_spinner"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="left"
-            android:fontFamily="@font/clanpro_narrnews"
-            android:textColor="@color/colorPrimaryText"
-            android:popupTheme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
-            android:theme="@style/ThemeOverlay.AppCompat.DayNight.ActionBar"
-            android:textSize="@dimen/text_14"
-            app:layout_constraintBottom_toTopOf="@+id/selected_good"
-            app:layout_constraintTop_toTopOf="parent"
-            android:layout_weight="1"/>
-    </LinearLayout>
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingLeft="10dp"
-        android:paddingRight="10dp"
-        android:background="@color/white"
-        >
-    <EditText
-        android:id="@+id/goods_type_other"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:fontFamily="@font/clanpro_narrnews"
-        android:textColor="@color/colorPrimaryText"
-        android:background="@drawable/edittextborder"
-        android:padding="5dp"
-        android:hint="Enter good type"
-        android:visibility="visible"
-        android:maxLength="40"
-        android:textSize="@dimen/text_14"
 
-        />
-    </LinearLayout>
-<!--    /**-->
-<!--    * End of code addition-->
-<!--    */-->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -294,7 +230,73 @@
                 app:layout_constraintTop_toTopOf="@+id/textView11"
                 tools:text="time" />
         </androidx.constraintlayout.widget.ConstraintLayout>
+        <!--    /**-->
+        <!--    * Added by Ashish on 10-10-2022-->
+        <!--    * Issue No- Chakka-145-->
+        <!--    * Reason - to add goods type option at the time of booking-->
+        <!--    */-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@color/white"
 
+            android:weightSum="4">
+            <TextView
+                android:id="@+id/selected_good_type"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:text="Goods Type"
+                android:fontFamily="@font/clanpro_narrnews"
+                android:textColor="@color/colorPrimaryText"
+
+                android:textSize="@dimen/text_14"
+                android:gravity="center_vertical"
+                android:layout_weight="3"/>
+            <Spinner
+                android:id="@+id/goods_spinner"
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:gravity="left"
+
+                android:textColor="@color/colorPrimaryText"
+                style="@android:style/Widget.Spinner.DropDown"
+
+                android:textSize="11sp"
+
+                app:layout_constraintBottom_toTopOf="@+id/selected_good"
+                app:layout_constraintTop_toTopOf="parent"
+                android:layout_weight="1"/>
+        </LinearLayout>
+<!--        style="@android:style/Widget.Material.Spinner.Underlined"-->
+<!--        android:popupTheme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"-->
+<!--        android:theme="@style/ThemeOverlay.AppCompat.DayNight.ActionBar"-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+
+            android:background="@color/white"
+            >
+            <EditText
+                android:id="@+id/goods_type_other"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/clanpro_narrnews"
+                android:textColor="@color/colorPrimaryText"
+                android:background="@drawable/edittextborder"
+                android:padding="5dp"
+                android:hint="Enter goods type"
+                android:visibility="visible"
+                android:maxLength="40"
+                android:textSize="@dimen/text_14"
+
+                />
+        </LinearLayout>
+        <!--    /**-->
+        <!--    * End of code addition-->
+        <!--    */-->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
