@@ -1612,6 +1612,10 @@ public class MainActivity extends BaseActivity implements
         int uRole=user.getUserRole();
         if(uRole==1){
             navigationView.getMenu().findItem(R.id.nav_ongoing_rides).setVisible(true);
+            /**
+             * Added by Ashish on 14-10-
+             */
+            navigationView.getMenu().findItem(R.id.nav_withdraw).setVisible(true);
         }
  //       String userStatus=user.getBlocked();
 //        if(userStatus.equals("1")){
