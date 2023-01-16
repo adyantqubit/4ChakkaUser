@@ -279,8 +279,26 @@ public class BookRideFragment extends BaseFragment implements BookRideIView {
                     useWallet.setVisibility(View.GONE);
                     walletBalance.setVisibility(View.GONE);
                 } else {
-                    useWallet.setVisibility(View.VISIBLE);
-                    walletBalance.setVisibility(View.VISIBLE);
+                    /**
+                     * Commented by Manisha date-15/01/2023
+                     * Reason - To hide use_wallet checkbox
+                     */
+                    // useWallet.setVisibility(View.VISIBLE);
+                    // walletBalance.setVisibility(View.VISIBLE);
+                    /**
+                     * End of comment
+                     */
+
+                    /**
+                     * Added by Manisha date-15/01/2023
+                     * Reason - To hide use_wallet checkbox
+                     */
+                    useWallet.setVisibility(View.GONE);
+                    walletBalance.setVisibility(View.GONE);
+                    /**
+                     * End of added code
+                     */
+
                     Double d = Double.parseDouble(String.valueOf(walletAmount));
                     int i = d.intValue();
                     /**Commented by-Ashish on 06-07-2022

@@ -222,7 +222,22 @@ public class WalletActivity extends BaseActivity implements WalletIView, CFCheck
                      * Issue No - Chakka-92
                      * Reason - Payment gateway integration
                      */
-                    startPaymentCashfree();
+
+                    /**
+                     * Commented by Ashish date-15/01/2023
+                     * * Reason-To disable add amount feature on wallet
+                     */
+                    //startPaymentCashfree();
+                    /**
+                     * End of comment
+                     */
+
+                    /**
+                     * Added by Ashish date-15/01/2023
+                     * Reason-To disable add amount feature on wallet
+                     */
+                    Toasty.info(baseActivity(),"Coming soon...!!!!", Toast.LENGTH_LONG).show();
+
                     /**
                      * End of code addition
                      */
