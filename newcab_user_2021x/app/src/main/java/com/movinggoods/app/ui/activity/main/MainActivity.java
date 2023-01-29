@@ -1615,7 +1615,24 @@ public class MainActivity extends BaseActivity implements
             /**
              * Added by Ashish on 14-10-2022
              */
-            navigationView.getMenu().findItem(R.id.nav_withdraw).setVisible(true);
+
+            /**
+             * Commented by Manisha date-20/01/2023
+             * Reason - To hide Withdraw money option from menu drawer
+             */
+            //navigationView.getMenu().findItem(R.id.nav_withdraw).setVisible(true);
+            /**
+             * End of comment
+             */
+
+            /**
+             * Added by Manisha date-20/01/2023
+             * Reason - To hide Withdraw money option from menu drawer
+             */
+            navigationView.getMenu().findItem(R.id.nav_withdraw).setVisible(false);
+            /**
+             * End of added code
+             */
         }
  //       String userStatus=user.getBlocked();
 //        if(userStatus.equals("1")){
