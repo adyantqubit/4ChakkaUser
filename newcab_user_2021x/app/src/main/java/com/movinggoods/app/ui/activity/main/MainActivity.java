@@ -1659,10 +1659,37 @@ public class MainActivity extends BaseActivity implements
         String mobile=user.getMobile();
 
         if(mobile==null || mobile.equals("")){
-            Toast.makeText(this, "Please provide mobile no", Toast.LENGTH_SHORT).show();
+            /**
+             * Commented by Ashish Date-01/02/2022
+             * Reason - When user signing up using google auth and then edit profile page opening then he was unable to add phone num and profile picture
+             */
+//            Toast.makeText(this, "Please provide mobile no", Toast.LENGTH_SHORT).show();
+//            ActivityOptionsCompat options = ActivityOptionsCompat.makeSceneTransitionAnimation
+//                    (this, picture, ViewCompat.getTransitionName(picture));
+//            startActivity(new Intent(MainActivity.this, ProfileActivity.class), options.toBundle());
+			/**
+             * End of comment
+             */
+
+			/**
+             * Added by Ashish Date-01/02/2022
+             * Reason - When user signing up using google auth and then edit profile page opening then he was unable to add phone num and profile picture
+             */
             ActivityOptionsCompat options = ActivityOptionsCompat.makeSceneTransitionAnimation
                     (this, picture, ViewCompat.getTransitionName(picture));
-            startActivity(new Intent(MainActivity.this, ProfileActivity.class), options.toBundle());
+
+            if(isLocationPermissionGranted) {
+                Toast.makeText(this, "Please provide mobile no", Toast.LENGTH_SHORT).show();
+                startActivity(new Intent(MainActivity.this, ProfileActivity.class), options.toBundle());
+            }
+            else {
+                ActivityCompat.requestPermissions(this,
+                        new String[]{ACCESS_FINE_LOCATION},
+                        REQUEST_ACCESS_FINE_LOCATION);
+            }
+            /**
+             * End of Added code
+             */
         }
         /**
          * End of code addition
