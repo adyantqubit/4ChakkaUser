@@ -94,6 +94,16 @@ public class ProfileActivity extends BaseActivity implements ProfileIView {
     private String qrCodeUrl;
     private AlertDialog mDialog;
     private String userAvatar="";
+
+    /**
+     * Commented by Ashish Date-02/02/2023
+     * Reason - When user signing up using google auth and then edit profile page opening and he was unable to add phone num and profile picture
+     */
+    public static boolean isRunning=false;
+    /**
+     * End of added code
+     */
+
     @BindView(R.id.sexy_spinner_upd)
     AppCompatSpinner sexy_Spinner;
     @Override
@@ -514,8 +524,25 @@ public class ProfileActivity extends BaseActivity implements ProfileIView {
              */
             if (getFragmentManager().getBackStackEntryCount() == 0) {
                 this.finish();
+                /**
+                 * Commented by Ashish Date-02/02/2023
+                 * Reason - When user signing up using google auth and then edit profile page opening and he was unable to add phone num and profile picture
+                 */
+                isRunning=false;
+                /**
+                 * End of added code
+                 */
             } else {
+
                 getFragmentManager().popBackStack();
+                /**
+                 * Commented by Ashish Date-02/02/2023
+                 * Reason - When user signing up using google auth and then edit profile page opening and he was unable to add phone num and profile picture
+                 */
+                isRunning=false;
+                /**
+                 * End of added code
+                 */
             }
         }
     }
@@ -528,7 +555,15 @@ public class ProfileActivity extends BaseActivity implements ProfileIView {
         AlertDialog.Builder alertDialogBuilder = new AlertDialog.Builder(ProfileActivity.this,R.style.AlertDialogCustom);
         alertDialogBuilder
                 .setMessage(getString(R.string.are_sure_you_want_to_logout)).setCancelable(false)
-                .setPositiveButton(getString(R.string.yes), (dialog, id) -> profilePresenter.logout(SharedHelper.getKey(this, "user_id")))
+                .setPositiveButton(getString(R.string.yes), (dialog, id) ->{ profilePresenter.logout(SharedHelper.getKey(this, "user_id"));
+                    /**
+                     * Commented by Ashish Date-02/02/2023
+                     * Reason - When user signing up using google auth and then edit profile page opening and he was unable to add phone num and profile picture
+                     */
+                    isRunning=false;})
+                    /**
+                     * End of added code
+                     */
                 .setNegativeButton(getString(R.string.no), (dialog, id) -> dialog.cancel());
         AlertDialog alertDialog = alertDialogBuilder.create();
         alertDialog.show();

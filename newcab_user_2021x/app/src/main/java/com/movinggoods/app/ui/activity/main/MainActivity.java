@@ -1660,8 +1660,8 @@ public class MainActivity extends BaseActivity implements
 
         if(mobile==null || mobile.equals("")){
             /**
-             * Commented by Ashish Date-01/02/2022
-             * Reason - When user signing up using google auth and then edit profile page opening then he was unable to add phone num and profile picture
+             * Commented by Ashish Date-01/02/2023
+             * Reason - When user signing up using google auth and then edit profile page opening and he was unable to add phone num and profile picture
              */
 //            Toast.makeText(this, "Please provide mobile no", Toast.LENGTH_SHORT).show();
 //            ActivityOptionsCompat options = ActivityOptionsCompat.makeSceneTransitionAnimation
@@ -1672,15 +1672,25 @@ public class MainActivity extends BaseActivity implements
              */
 
 			/**
-             * Added by Ashish Date-01/02/2022
+             * Added by Ashish Date-01/02/2023
              * Reason - When user signing up using google auth and then edit profile page opening then he was unable to add phone num and profile picture
              */
             ActivityOptionsCompat options = ActivityOptionsCompat.makeSceneTransitionAnimation
                     (this, picture, ViewCompat.getTransitionName(picture));
 
             if(isLocationPermissionGranted) {
-                Toast.makeText(this, "Please provide mobile no", Toast.LENGTH_SHORT).show();
-                startActivity(new Intent(MainActivity.this, ProfileActivity.class), options.toBundle());
+                /**
+                 * Commented by Ashish Date-01/02/2023
+                 * Reason - When user signing up using google auth and then edit profile page opening and he was unable to add phone num and profile picture
+                 */
+                if(ProfileActivity.isRunning==false) {
+                    ProfileActivity.isRunning=true;
+                /**
+                 * End of added code
+                 */
+                    Toast.makeText(this, "Please provide mobile no", Toast.LENGTH_SHORT).show();
+                    startActivity(new Intent(MainActivity.this, ProfileActivity.class), options.toBundle());
+                }
             }
             else {
                 ActivityCompat.requestPermissions(this,
